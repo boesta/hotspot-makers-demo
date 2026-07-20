@@ -1,7 +1,7 @@
 "use strict";
 
 // HOTSPOT CONCEPTDEMO — throwaway browserprototype.
-// Vraag: maakt de demo begrijpelijk hoe dagelijkse community-interactie direct naar samenwerking groeit?
+// Vraag: maakt de demo begrijpelijk hoe een challenge van gedeeld werk naar samenwerking en resultaat groeit?
 // Alle data en mutaties leven uitsluitend in het browsergeheugen.
 
 const categories = [
@@ -12,6 +12,159 @@ const categories = [
   { id: "live", label: "Live & sessies", note: "Repetities, opnames en podium", mark: "05" },
   { id: "band", label: "Bands & formaties", note: "Vind een vast bandlid, invaller of nieuwe formatie", mark: "06" },
   { id: "media", label: "Muziek voor beeld & media", note: "Film, games, podcasts en podium", mark: "07" },
+];
+
+const challenges = [
+  {
+    id: "finish-together",
+    index: "01",
+    title: "Finish Together",
+    format: "Samenwerkingschallenge",
+    status: "Open in de demo",
+    scope: "Pilotkern",
+    duration: "21 dagen",
+    prize: "Studiodag met engineer",
+    prompt: "Deel een onafgemaakt idee, vind een maker die iets concreets toevoegt en lever samen een eerste demo op.",
+    audience: "Songwriters, componisten en producers",
+    outcome: "Gezamenlijke demo met bevestigde rollen en credits",
+    constraint: "Werk met iemand met wie je nog niet eerder maakte.",
+    color: "clay",
+  },
+  {
+    id: "genre-switch",
+    index: "02",
+    title: "Genre Switch",
+    format: "Creatieve beperking",
+    status: "Voorbeeldformat",
+    scope: "Pilotoptie",
+    duration: "14 dagen",
+    prize: "Coachingssessie voor het team",
+    prompt: "Koppel twee makers uit verschillende genres en maak één track waarin beide muzikale handschriften hoorbaar blijven.",
+    audience: "Makers die buiten hun vaste genre willen werken",
+    outcome: "Eén hybride demo plus een korte maakreflectie",
+    constraint: "Geen van beide makers mag alleen de rol van uitvoerder krijgen.",
+    color: "amber",
+  },
+  {
+    id: "hook-in-60",
+    index: "03",
+    title: "Hook in 60 Seconds",
+    format: "Korte schrijfchallenge",
+    status: "Voorbeeldformat",
+    scope: "Pilotoptie",
+    duration: "7 dagen",
+    prize: "Feedback van een songwritingcoach",
+    prompt: "Schrijf met een nieuwe maker een hook die binnen zestig seconden een herkenbaar muzikaal idee neerzet.",
+    audience: "Songwriters, vocalisten en producers",
+    outcome: "Hookdemo, tekstfragment en volledige teamcredits",
+    constraint: "Geen echte reclamebrief en geen commercieel gebruik.",
+    color: "coral",
+  },
+  {
+    id: "score-the-scene",
+    index: "04",
+    title: "Score the Scene",
+    format: "Fictieve mediabrief",
+    status: "Toekomstvoorbeeld",
+    scope: "Later: Screen",
+    duration: "10 dagen",
+    prize: "Bespreking met een mediacomponist",
+    prompt: "Maak met een componist en sounddesigner zestig seconden muziek voor een fictieve gamescène.",
+    audience: "Componisten, producers en sounddesigners",
+    outcome: "Muziekcue met cue sheet en heldere gebruiksgrens",
+    constraint: "Oefenbrief: er is geen opdrachtgever en niemand exploiteert het werk.",
+    color: "blue",
+  },
+  {
+    id: "stage-ready",
+    index: "05",
+    title: "Stage Ready",
+    format: "Live doorontwikkeling",
+    status: "Toekomstvoorbeeld",
+    scope: "Later: Stage",
+    duration: "21 dagen",
+    prize: "Begeleide repetitie en fictieve showcase",
+    prompt: "Vorm een klein team en vertaal een demo naar een liveversie waarin ieders bijdrage zichtbaar en hoorbaar is.",
+    audience: "Live-acts, instrumentalisten en producers",
+    outcome: "Livesessieplan, repetitie-opname en complete credits",
+    constraint: "Geen pay-to-play; een echte show vereist gage en aparte toestemming.",
+    color: "green",
+  },
+];
+
+const featuredChallenge = challenges[0];
+
+const challengeEntries = [
+  {
+    id: "refrein-zonder-tweede-stem",
+    challengeId: "finish-together",
+    makerId: "daan",
+    title: "Het refrein mist iemand die terugzingt",
+    excerpt: "De melodie en eerste verse staan. In het refrein wil ik geen koorlaag, maar een tweede stem die echt antwoord geeft.",
+    need: "Tweede stem en twee regels tekst",
+    offer: "Ik voeg een korte antwoordmelodie toe en test die in één online sessie.",
+    progress: "Schets · 0:46",
+  },
+  {
+    id: "beat-zoekt-tekst",
+    challengeId: "finish-together",
+    makerId: "jasper",
+    title: "Deze beat heeft ruimte, maar nog geen verhaal",
+    excerpt: "De groove werkt, alleen ik blijf losse slogans schrijven. Ik zoek iemand die vanuit één echt beeld een verse kan openen.",
+    need: "Tekstschrijver of rapper",
+    offer: "Ik schrijf een eerste verse en laat genoeg ruimte voor de productie om te antwoorden.",
+    progress: "Beatdraft · 1:12",
+  },
+  {
+    id: "piano-naar-productie",
+    challengeId: "finish-together",
+    makerId: "milan",
+    title: "Van pianostuk naar iets dat durft te bewegen",
+    excerpt: "Het motief is af, maar iedere productie die ik probeer maakt het kleiner. Ik zoek ritme zonder dat het meteen een beat wordt.",
+    need: "Producer of percussionist",
+    offer: "Ik maak drie ritmische texturen en kies er daarna samen één voor de demo.",
+    progress: "Pianoschets · 1:38",
+  },
+  {
+    id: "folk-meets-club",
+    challengeId: "genre-switch",
+    makerId: "sem",
+    title: "Akoestische vertelling zoekt een clubritme",
+    excerpt: "Mijn couplet voelt als folk. Ik wil testen of een dansbare puls het verhaal groter maakt zonder de gitaar glad te trekken.",
+    need: "Elektronische producer",
+    offer: "Ik bouw een ritme uit gitaarbijgeluiden, niet uit een standaard drumpakket.",
+    progress: "Couplet · 0:58",
+  },
+  {
+    id: "hook-vraag-en-antwoord",
+    challengeId: "hook-in-60",
+    makerId: "raya",
+    title: "Eén zin, twee stemmen",
+    excerpt: "Ik heb een melodie van vier maten. De hook wordt sterker als een tweede maker de laatste woorden steeds anders teruggeeft.",
+    need: "Topliner of vocalist",
+    offer: "Ik schrijf drie korte antwoorden en neem een ruwe dubbel op.",
+    progress: "Voice memo · 0:22",
+  },
+  {
+    id: "fictieve-gamecue",
+    challengeId: "score-the-scene",
+    makerId: "sophia",
+    title: "Een lege tunnel die langzaam wakker wordt",
+    excerpt: "Fictieve scène: een speler loopt een verlaten tunnel in en merkt pas laat dat de ruimte reageert op iedere stap.",
+    need: "Componist voor harmonische spanning",
+    offer: "Ik schrijf een klein pianomotief dat door jouw sounddesign uit elkaar mag vallen.",
+    progress: "Oefenbrief · 0:60",
+  },
+  {
+    id: "liveversie-zonder-laptop",
+    challengeId: "stage-ready",
+    makerId: "kai",
+    title: "Kan deze track live zonder alles uit de laptop?",
+    excerpt: "De demo werkt, maar live druk ik vooral op play. Ik zoek één maker die een echte muzikale rol kan overnemen.",
+    need: "Percussionist of toetsenist",
+    offer: "Ik vertaal de belangrijkste samplelagen naar pads en één live-instrument.",
+    progress: "Demomix · 2:41",
+  },
 ];
 
 const makers = [
@@ -843,6 +996,16 @@ const initialState = () => ({
   usefulPosts: new Set(),
   userCommunityPosts: [],
   communityReplies: {},
+  challengeJourney: {
+    proposalCreated: false,
+    proposalAccepted: false,
+    sessionCompleted: false,
+    demoConfirmed: false,
+    ownerCreditsConfirmed: false,
+    collaboratorCreditsConfirmed: false,
+    entryId: null,
+    idea: "",
+  },
 });
 
 let state = initialState();
@@ -896,6 +1059,18 @@ function callById(id) {
 
 function categoryById(id) {
   return categories.find((category) => category.id === id);
+}
+
+function challengeById(id) {
+  return challenges.find((challenge) => challenge.id === id);
+}
+
+function challengeEntryById(id) {
+  return challengeEntries.find((entry) => entry.id === id);
+}
+
+function entriesForChallenge(challengeId) {
+  return challengeEntries.filter((entry) => entry.challengeId === challengeId);
 }
 
 function communityRoomById(id) {
@@ -954,7 +1129,7 @@ function setDocumentTitle(label) {
 function renderHeader() {
   headerActions.innerHTML = `
     <a class="button button-secondary" href="#/dashboard">Mijn gesprekken</a>
-    <a class="button" href="#/oproepen">Vind een match</a>
+    <a class="button" href="#/challenges">Bekijk challenge</a>
   `;
 
   const { page } = routeInfo();
@@ -1461,18 +1636,18 @@ function renderClassicCommunityRoom(roomId) {
 }
 
 function renderHome() {
-  setDocumentTitle("Actieve makerscommunity");
+  setDocumentTitle("Samen maken vanuit challenges");
   const featured = calls.slice(0, 3);
   main.innerHTML = `
     <section class="hero">
       <div class="shell hero-grid">
         <div>
-          <span class="eyebrow">Een werkplaats voor muziekmakers</span>
-          <h1>Deel je werk. Vind elkaar. <span>Maak samen.</span></h1>
-          <p class="lead">Een plek waar muziekmakers demo's delen, vragen stellen, nieuw werk laten horen en mensen vinden om mee te maken.</p>
+          <span class="eyebrow">Challenge-gedreven samenwerken</span>
+          <h1>Begin met een idee. Vind elkaar. <span>Maak het samen af.</span></h1>
+          <p class="lead">Hotspot laat muziekmakers elkaar ontdekken door echt werk te delen, een concrete bijdrage voor te stellen en samen naar een hoorbare demo toe te werken.</p>
           <div class="hero-actions">
-            <a class="button" href="#/community">Open de community <span aria-hidden="true">→</span></a>
-            <a class="button button-secondary" href="#/oproep/cowriter-pop">Bekijk een oproep</a>
+            <a class="button" href="#/challenges">Bekijk de challenge <span aria-hidden="true">→</span></a>
+            <a class="button button-secondary" href="#/community">Open de werkplaats</a>
           </div>
           <div class="genre-shortcuts" aria-label="Ontdek oproepen per genre">
             <span>Begin bij je geluid</span>
@@ -1480,7 +1655,7 @@ function renderHome() {
           </div>
           <div class="trust-line" aria-label="Belangrijkste productafspraken">
             <span>Openbaar lezen</span>
-            <span>Direct deelnemen</span>
+            <span>Werk eerst</span>
             <span>Berichten blijven privé</span>
           </div>
         </div>
@@ -1490,6 +1665,22 @@ function renderHome() {
             ${callCard(calls[0])}
           </div>
         </div>
+      </div>
+    </section>
+
+    <section class="section challenge-preview-section">
+      <div class="shell challenge-preview">
+        <div>
+          <span class="eyebrow">Eerste conceptchallenge</span>
+          <h2>${escapeHtml(featuredChallenge.title)}</h2>
+          <p class="lead">${escapeHtml(featuredChallenge.prompt)}</p>
+          <a class="button" href="#/challenges">Bekijk hoe het werkt <span aria-hidden="true">→</span></a>
+        </div>
+        <dl class="challenge-facts">
+          <div><dt>Termijn</dt><dd>${escapeHtml(featuredChallenge.duration)}</dd></div>
+          <div><dt>Resultaat</dt><dd>${escapeHtml(featuredChallenge.outcome)}</dd></div>
+          <div><dt>Mogelijke prijs</dt><dd>${escapeHtml(featuredChallenge.prize)}</dd></div>
+        </dl>
       </div>
     </section>
 
@@ -1539,22 +1730,22 @@ function renderHome() {
 
     <section class="stats-strip" aria-label="Inhoud van deze conceptdemo">
       <div class="shell stats-grid">
-        <div class="stat"><strong>5</strong><span>soorten berichten</span></div>
-        <div class="stat"><strong>5</strong><span>thematische werkruimtes</span></div>
-        <div class="stat"><strong>1</strong><span>route van gesprek naar samenwerking</span></div>
+        <div class="stat"><strong>1</strong><span>challenge als gezamenlijke start</span></div>
+        <div class="stat"><strong>3</strong><span>stappen van werk naar match</span></div>
+        <div class="stat"><strong>1</strong><span>demo met rollen en credits</span></div>
       </div>
     </section>
 
     <section class="section">
       <div class="shell">
         <div class="section-heading">
-          <div><span class="eyebrow">Eén doorlopende route</span><h2>Van gesprek naar nieuw werk</h2></div>
-          <p>Je kunt eerst horen waar iemand mee bezig is. Daarna reageer je openbaar of stuur je een privébericht als je samen verder wilt.</p>
+          <div><span class="eyebrow">Eén doorlopende route</span><h2>Van challenge naar gezamenlijke demo</h2></div>
+          <p>Een challenge brengt makers tegelijk in beweging. Werk en een concrete bijdrage komen vóór de match.</p>
         </div>
         <div class="step-grid">
-          <article class="step"><div class="step-number">1</div><h3>Laat horen waar je mee bezig bent</h3><p class="muted">Deel een demo, release of vraag en vertel kort waar je reactie op wilt.</p></article>
-          <article class="step"><div class="step-number">2</div><h3>Luister met elkaar mee</h3><p class="muted">Zeg wat je hoort, stel een vraag of vertel wat je zelf zou proberen.</p></article>
-          <article class="step"><div class="step-number">3</div><h3>Praat privé verder</h3><p class="muted">Stuur vanuit een oproep direct een privébericht. De ontvanger kan antwoorden, negeren, dempen, melden of blokkeren.</p></article>
+          <article class="step"><div class="step-number">1</div><h3>Deel een echt idee</h3><p class="muted">Plaats een demo, tekst of voice memo en maak duidelijk wat nog openligt.</p></article>
+          <article class="step"><div class="step-number">2</div><h3>Stel iets concreets voor</h3><p class="muted">Vertel welke muzikale bijdrage je wilt proberen, met een haalbare termijn.</p></article>
+          <article class="step"><div class="step-number">3</div><h3>Maak samen een eerste demo</h3><p class="muted">Werk in een klein team naar een resultaat en bevestig rollen en credits.</p></article>
         </div>
       </div>
     </section>
@@ -1568,6 +1759,186 @@ function renderHome() {
         <div class="call-grid">${featured.map(callCard).join("")}</div>
       </div>
     </section>`;
+}
+
+function challengeCatalogItem(challenge) {
+  return `
+    <a class="challenge-catalog-item tone-${escapeHtml(challenge.color)}" href="#/challenges/${escapeHtml(challenge.id)}">
+      <span class="challenge-catalog-index">${escapeHtml(challenge.index)}</span>
+      <span class="challenge-catalog-copy"><small>${escapeHtml(challenge.scope)} · ${escapeHtml(challenge.duration)}</small><strong>${escapeHtml(challenge.title)}</strong><span>${escapeHtml(challenge.prompt)}</span></span>
+      <span class="challenge-catalog-outcome"><small>Uitkomst</small>${escapeHtml(challenge.outcome)}</span>
+      <span class="challenge-catalog-arrow" aria-hidden="true">↗</span>
+    </a>`;
+}
+
+function challengeEntryCard(entry) {
+  const maker = makerById(entry.makerId);
+  return `
+    <article class="challenge-entry">
+      <div class="challenge-entry-maker">${avatar(maker)}<div><span>${escapeHtml(entry.progress)}</span><strong>${escapeHtml(maker.name)}</strong></div></div>
+      <h3>${escapeHtml(entry.title)}</h3>
+      <p>${escapeHtml(entry.excerpt)}</p>
+      <dl><div><dt>Open rol</dt><dd>${escapeHtml(entry.need)}</dd></div><div><dt>Voorbeeldvoorstel</dt><dd>${escapeHtml(entry.offer)}</dd></div></dl>
+      <button class="button button-secondary" type="button" data-action="challenge-proposal" data-entry-id="${escapeHtml(entry.id)}">Stel jouw bijdrage voor</button>
+    </article>`;
+}
+
+function renderChallenges() {
+  setDocumentTitle("Challenges");
+  main.innerHTML = `
+    <section class="page-hero challenge-page-hero">
+      <div class="shell challenge-hero-grid">
+        <div>
+          <span class="eyebrow">Challenges brengen de werkplaats in beweging</span>
+          <h1>Niet netwerken om te netwerken. <span>Begin met maken.</span></h1>
+          <p class="lead">Vijf voorbeeldformats laten zien hoe Hotspot makers vanuit actueel werk naar een bijdrage, match en gezamenlijk resultaat brengt.</p>
+          <div class="hero-actions"><a class="button" href="#/challenges/finish-together">Start de voorbeeldreis</a><a class="button button-secondary" href="#challenge-library">Bekijk alle formats</a></div>
+        </div>
+        <aside class="challenge-brief" aria-label="Fictieve challengebrief">
+          <div class="card-top"><span class="badge">${escapeHtml(featuredChallenge.format)}</span><span class="status-pill success">${escapeHtml(featuredChallenge.status)}</span></div>
+          <span class="spotlight-index">#${escapeHtml(featuredChallenge.index)}</span>
+          <h2>${escapeHtml(featuredChallenge.title)}</h2>
+          <p>${escapeHtml(featuredChallenge.prompt)}</p>
+          <dl>
+            <div><dt>Termijn</dt><dd>${escapeHtml(featuredChallenge.duration)}</dd></div>
+            <div><dt>Resultaat</dt><dd>${escapeHtml(featuredChallenge.outcome)}</dd></div>
+            <div><dt>Voorwaardelijke pilotprijs</dt><dd>${escapeHtml(featuredChallenge.prize)} · alleen na financiering en partnerbevestiging</dd></div>
+          </dl>
+          <a class="button button-light" href="#/challenges/finish-together">Open challenge #01</a>
+          <p class="small">Fictief concept. Er is geen echte inschrijving, prijs of partner.</p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section section-tint">
+      <div class="shell">
+        <div class="section-heading"><div><span class="eyebrow">De kernlus</span><h2>Werk komt vóór de match</h2></div><p>De challenge beloont geen volgers, maar een wederzijdse bijdrage en een gezamenlijk resultaat.</p></div>
+        <ol class="challenge-flow challenge-flow-seven">
+          <li><b>01</b><strong>Bijdrage</strong><span>Deel actueel werk.</span></li>
+          <li><b>02</b><strong>Open rol</strong><span>Zeg wat ontbreekt.</span></li>
+          <li><b>03</b><strong>Voorstel</strong><span>Benoem jouw toevoeging.</span></li>
+          <li><b>04</b><strong>Match</strong><span>Kies wederzijds.</span></li>
+          <li><b>05</b><strong>Sessie</strong><span>Maak samen.</span></li>
+          <li><b>06</b><strong>Demo</strong><span>Bevestig het resultaat.</span></li>
+          <li><b>07</b><strong>Credits</strong><span>Leg rollen vast.</span></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section" id="challenge-library">
+      <div class="shell">
+        <div class="section-heading"><div><span class="eyebrow">Formatbibliotheek</span><h2>Vijf redenen om samen iets af te maken</h2></div><p>De eerste drie formats kunnen de kern testen. Screen en Stage blijven herkenbaar als latere, afzonderlijk te valideren routes.</p></div>
+        <div class="challenge-catalog">${challenges.map(challengeCatalogItem).join("")}</div>
+      </div>
+    </section>
+
+    <section class="section challenge-story-section">
+      <div class="shell challenge-story-grid">
+        <div><span class="eyebrow">Volledige demoreis</span><h2>Van een refrein zonder tweede stem naar een gedeelde demo.</h2><p>Bekijk niet alleen de belofte. Loop door een fictief bijdragevoorstel, een wederzijdse match, de sessie en het Rights Checkpoint.</p><a class="button" href="#/challenges/finish-together">Doorloop het voorbeeld</a></div>
+        <ol><li><b>Dag 01</b><span>Daan deelt een refrein en opent één rol.</span></li><li><b>Dag 03</b><span>Een vocalist stelt een antwoordmelodie voor.</span></li><li><b>Dag 07</b><span>De match plant een online schrijfsessie.</span></li><li><b>Dag 18</b><span>Demo, rollen en credits worden samen bevestigd.</span></li></ol>
+      </div>
+    </section>
+
+    <section class="section pilot-proof-section">
+      <div class="shell pilot-proof-grid">
+        <div><span class="eyebrow">Wat ondersteuning mogelijk maakt</span><h2>Bewijs eerst de samenwerking, bouw daarna verder.</h2><p>Financiering ondersteunt een onafhankelijke, gratis makerskern en een afgebakende pilot. Hotspot blijft van de uitvoerende organisatie; makers houden hun werk.</p></div>
+        <div class="pilot-proof-card"><span>Te bewijzen in de pilot</span><ol><li><b>01</b>Worden concrete voorstellen wederzijdse matches?</li><li><b>02</b>Leiden matches aantoonbaar tot sessies en demo's?</li><li><b>03</b>Bevestigen beide makers rollen en credits?</li></ol><p><strong>Financieringsvraag</strong> Steun discovery, programmabegeleiding, een veilige concept-MVP en onafhankelijke evaluatie — zonder eigendom of exclusiviteit.</p></div>
+      </div>
+    </section>
+
+    <section class="section opportunity-section">
+      <div class="shell">
+        <div class="section-heading"><div><span class="eyebrow">Prijzen en doorstroom</span><h2>Een beloning brengt het werk verder</h2></div><p>Prijzen versterken samenwerking. Ze kopen geen rechten en belonen niet alleen populariteit.</p></div>
+        <div class="opportunity-grid">
+          <article><span>Studio · voorwaardelijk</span><h3>Neem het samen op</h3><p>Na financiering en een bevestigde studiopartner kan een geselecteerd team de gezamenlijke demo verder brengen.</p></article>
+          <article><span>Scherm · later</span><h3>Werk vanuit een eerlijke brief</h3><p>Game-, film-, podcast- of reclamebriefs vereisen transparante vergoeding en gebruiksrechten.</p></article>
+          <article><span>Podium · later</span><h3>Laat de samenwerking horen</h3><p>Een festival- of podiumplek is betaald, gebruikt geen pay-to-play en crediteert het volledige team.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section challenge-principles-section">
+      <div class="shell challenge-principles">
+        <div><span class="eyebrow">Eerlijke spelregels</span><h2>De makers houden hun werk.</h2></div>
+        <ul><li>Hotspot claimt geen auteurs- of masterrechten.</li><li>Teams leggen rollen, toestemming en credits samen vast.</li><li>Een partner gebruikt niets zonder een afzonderlijke, transparante afspraak.</li><li>Prijzen belonen samenwerking en ontwikkeling, niet alleen populariteit.</li></ul>
+      </div>
+    </section>`;
+}
+
+function renderChallengeDetail(challengeId) {
+  const challenge = challengeById(challengeId);
+  if (!challenge) return renderNotFound();
+  const entries = entriesForChallenge(challenge.id);
+  const isCore = challenge.id === "finish-together";
+  setDocumentTitle(challenge.title);
+  main.innerHTML = `
+    <section class="challenge-detail-hero tone-${escapeHtml(challenge.color)}">
+      <div class="shell challenge-detail-grid">
+        <div class="challenge-detail-title"><a class="back-link" href="#/challenges">← Alle challenges</a><span class="eyebrow">${escapeHtml(challenge.scope)} · ${escapeHtml(challenge.format)}</span><span class="challenge-number">#${escapeHtml(challenge.index)}</span><h1>${escapeHtml(challenge.title)}</h1><p class="lead">${escapeHtml(challenge.prompt)}</p><div class="hero-actions"><a class="button" href="#challenge-entries">Bekijk open werk</a>${isCore ? '<a class="button button-secondary" href="#/challenges/finish-together/project">Open voorbeeldproject</a>' : '<a class="button button-secondary" href="#/challenges/finish-together/project">Bekijk volledige kernreis</a>'}</div></div>
+        <aside class="challenge-detail-brief"><span class="badge">${escapeHtml(challenge.status)}</span><dl><div><dt>Voor wie</dt><dd>${escapeHtml(challenge.audience)}</dd></div><div><dt>Termijn</dt><dd>${escapeHtml(challenge.duration)}</dd></div><div><dt>Resultaat</dt><dd>${escapeHtml(challenge.outcome)}</dd></div><div><dt>Mogelijke pilotprijs</dt><dd>${escapeHtml(challenge.prize)} — alleen na financiering en een bevestigde partner</dd></div></dl><p><strong>Creatieve regel</strong>${escapeHtml(challenge.constraint)}</p></aside>
+      </div>
+    </section>
+
+    <section class="section challenge-journey-section"><div class="shell"><div class="section-heading"><div><span class="eyebrow">Zo werkt deze challenge</span><h2>Een route met een einde</h2></div><p>Niet alleen posten en hopen: iedere stap maakt de volgende beslissing kleiner.</p></div><ol class="challenge-journey challenge-journey-seven"><li><b>01</b><span><strong>Bijdrage</strong>Deel actueel werk.</span></li><li><b>02</b><span><strong>Open rol</strong>Zeg wat ontbreekt.</span></li><li><b>03</b><span><strong>Voorstel</strong>Benoem jouw toevoeging.</span></li><li><b>04</b><span><strong>Match</strong>Kies wederzijds.</span></li><li><b>05</b><span><strong>Sessie</strong>Maak samen.</span></li><li><b>06</b><span><strong>Demo</strong>Bevestig het resultaat.</span></li><li><b>07</b><span><strong>Credits</strong>Leg rollen vast.</span></li></ol></div></section>
+
+    <section class="section" id="challenge-entries"><div class="shell"><div class="section-heading"><div><span class="eyebrow">Voorbeeldinzendingen</span><h2>Waar wil jij iets aan toevoegen?</h2></div><p>In de beoogde pilot begint iedere inzending met actueel werk en een afgebakende open rol. Hieronder staan uitsluitend fictieve voorbeelden.</p></div><div class="challenge-entry-grid">${entries.map(challengeEntryCard).join("")}</div>${entries.length === 1 ? `<p class="challenge-entry-note">Dit format heeft in de conceptdemo één voorbeeldinzending. De eerste pilot test aantallen en rolverdeling handmatig.</p>` : ""}</div></section>
+
+    <section class="section challenge-reward-section"><div class="shell challenge-reward-grid"><div><span class="eyebrow">Wat staat er op het spel?</span><h2>${escapeHtml(challenge.prize)}</h2><p>Een mogelijke prijs gaat naar het team en helpt het werk verder. Voor iedereen blijven feedback, een afgeronde samenwerking en een bevestigde Credits Card de belangrijkste opbrengst.</p></div><div class="reward-rules"><div><b>01</b><span><strong>Samenwerking telt</strong>De jury kijkt naar luisteren, bijdragen en keuzes.</span></div><div><b>02</b><span><strong>Geen populariteitswedstrijd</strong>Volgers bepalen niet wie wint.</span></div><div><b>03</b><span><strong>Geen rechtenruil</strong>De prijs geeft geen gebruiks- of eigendomsrecht.</span></div></div></div></section>
+
+    <section class="section concept-boundary"><div class="shell"><p><strong>Conceptgrens</strong> Alle inzendingen, deelnemers, matches, prijzen en resultaten op deze pagina zijn fictief. ${escapeHtml(challenge.scope)} beschrijft de productvolgorde, geen toezegging van een partner.</p></div></section>`;
+}
+
+function renderChallengeProject(challengeId) {
+  const challenge = challengeById(challengeId);
+  if (!challenge) return renderNotFound();
+  const selectedEntry = challengeEntryById(state.challengeJourney.entryId) || entriesForChallenge(challenge.id)[0] || challengeEntries[0];
+  const owner = makerById(selectedEntry.makerId);
+  const collaborator = state.challengeJourney.proposalCreated ? state.user : makerById("raya");
+  const matchAccepted = state.challengeJourney.proposalAccepted;
+  const sessionCompleted = state.challengeJourney.sessionCompleted;
+  const demoConfirmed = state.challengeJourney.demoConfirmed;
+  const ownerCreditsConfirmed = state.challengeJourney.ownerCreditsConfirmed;
+  const collaboratorCreditsConfirmed = state.challengeJourney.collaboratorCreditsConfirmed;
+  const rightsConfirmed = ownerCreditsConfirmed && collaboratorCreditsConfirmed;
+  const collaboratorRole = state.challengeJourney.proposalCreated ? "Vocalist / bijdrager" : "Vocalist / co-writer";
+  const proposalIdea = state.challengeJourney.proposalCreated
+    ? state.challengeJourney.idea
+    : "Vocalist / topliner: ik schrijf drie korte antwoordregels en neem een ruwe dubbel op.";
+  const projectAvatar = (maker) => `<span class="avatar avatar-lg" aria-hidden="true">${escapeHtml(maker.initials)}</span>`;
+  const progressClass = (done, current) => (done ? "done" : current ? "current" : "");
+  const nextStep = !matchAccepted
+    ? { number: "Stap 4 van 7", title: "Kies bewust voor deze match", body: "Een voorstel is nog geen samenwerking. Simuleer dat beide makers doel, rol en eerste stap accepteren.", action: "accept-challenge-match", label: "Bevestig de fictieve match" }
+    : !sessionCompleted
+      ? { number: "Stap 5 van 7", title: "Rond de eerste schrijfsessie af", body: "Het team heeft 90 minuten voor één refrein. Pas na de sessie kan een nieuwe versie ontstaan.", action: "complete-challenge-session", label: "Markeer sessie als afgerond" }
+      : !demoConfirmed
+        ? { number: "Stap 6 van 7", title: "Bevestig samen welke demo telt", body: "De sessie is afgerond. Beide makers kiezen nu bewust welke versie de gezamenlijke demo wordt.", action: "confirm-challenge-demo", label: "Bevestig de fictieve demo" }
+        : !ownerCreditsConfirmed
+          ? { number: "Stap 7 van 7", title: `${owner.name} controleert de credits`, body: "De creatieve demo staat vast. Nu bevestigt iedere maker afzonderlijk de eigen rol en de open rechtenpunten.", action: "confirm-owner-credits", label: `Simuleer akkoord van ${owner.name}` }
+          : !collaboratorCreditsConfirmed
+            ? { number: "Stap 7 van 7", title: `${collaborator.name} controleert de credits`, body: "De eerste maker heeft bevestigd. De Credits Card wordt pas gereed na het afzonderlijke akkoord van de tweede maker.", action: "confirm-collaborator-credits", label: `Simuleer akkoord van ${collaborator.name}` }
+            : { number: "Route afgerond", title: "Demo en credits zijn door beiden bevestigd", body: "De creatieve uitkomst en de Credits Card zijn twee afzonderlijke, zichtbare pilotresultaten.", action: null, label: null };
+  const nextStepAction = nextStep.action
+    ? `<button class="button project-primary-action" type="button" data-action="${nextStep.action}">${escapeHtml(nextStep.label)}</button>`
+    : '<span class="project-complete-mark"><b aria-hidden="true">✓</b> Voorbeeldroute voltooid</span>';
+  setDocumentTitle(`Projectruimte · ${challenge.title}`);
+  main.innerHTML = `
+    <section class="project-hero"><div class="shell"><a class="back-link" href="#/challenges/${escapeHtml(challenge.id)}">← Terug naar ${escapeHtml(challenge.title)}</a><div class="project-hero-grid"><div class="project-hero-copy"><span class="eyebrow">Fictieve projectruimte · ${matchAccepted ? "match bevestigd" : "voorstel ontvangen"}</span><h1>Antwoord in de verte</h1><p class="lead">Van een half refrein naar een mogelijke gezamenlijke demo met een tweede stem die echt antwoord geeft.</p></div><div class="project-team" aria-label="Fictief makersteam"><div>${projectAvatar(owner)}<span><strong>${escapeHtml(owner.name)}</strong>Songwriter / producer</span></div><span class="project-team-plus">+</span><div>${projectAvatar(collaborator)}<span><strong>${escapeHtml(collaborator.name)}</strong>${escapeHtml(collaboratorRole)}</span></div></div></div></div></section>
+
+    <section class="project-progress-section"><div class="shell"><ol class="project-progress project-progress-seven"><li class="done"><span>1</span>Bijdrage</li><li class="done"><span>2</span>Open rol</li><li class="done"><span>3</span>Voorstel</li><li class="${progressClass(matchAccepted, !matchAccepted)}"><span>4</span>Match</li><li class="${progressClass(sessionCompleted, matchAccepted && !sessionCompleted)}"><span>5</span>Sessie</li><li class="${progressClass(demoConfirmed, sessionCompleted && !demoConfirmed)}"><span>6</span>Demo</li><li class="${progressClass(rightsConfirmed, demoConfirmed && !rightsConfirmed)}"><span>7</span>Credits</li></ol></div></section>
+
+    <section class="section project-workspace-section"><div class="shell project-workspace">
+      <section class="project-next-step ${rightsConfirmed ? "is-complete" : ""}" tabindex="-1"><div><span>${escapeHtml(nextStep.number)} · Nu te doen</span><h2>${escapeHtml(nextStep.title)}</h2><p>${escapeHtml(nextStep.body)}</p></div><div class="project-next-action">${nextStepAction}<small>Conceptdemo: deze actie wijzigt alleen tijdelijke browserstatus.</small></div></section>
+
+      <section class="project-block project-work-panel"><div class="project-block-head"><div><span class="eyebrow">Werkafspraak</span><h2>Maak het refrein af zonder er een koor van te maken.</h2></div><span class="project-status">${demoConfirmed ? "Demo bevestigd" : sessionCompleted ? "Sessie afgerond" : matchAccepted ? "Match bevestigd" : "Voorstel open"}</span></div><p class="project-goal-copy">De tweede stem reageert inhoudelijk op de laatste regel. Na de sessie kiezen beide makers samen welke take in de demo blijft.</p><div class="project-agreement"><span><b>Eerste sessie</b>${matchAccepted ? "Donderdag · 19:30" : "Na de match"}</span><span><b>Werkvorm</b>${matchAccepted ? "Online · 90 minuten" : "Nog niet vastgelegd"}</span><span><b>Klein resultaat</b>Één afgemaakt refrein</span></div><div class="project-proposal-summary"><span>${state.challengeJourney.proposalCreated ? "Jouw fictieve voorstel" : "Fictief voorbeeldvoorstel"}</span><strong>${escapeHtml(proposalIdea)}</strong><p>${matchAccepted ? "Dit voorstel is door beide makers geaccepteerd." : "Dit voorstel wacht nog op wederzijdse acceptatie."}</p></div></section>
+
+      <section class="project-block project-versions"><div class="project-block-head"><div><span class="eyebrow">Versies</span><h2>Van schets naar gedeelde demo</h2></div><button class="button button-secondary" type="button" data-action="fake-music" data-maker-name="het voorbeeldteam">Beluister fictief</button></div><div class="version-list"><div><span>V1</span><div><strong>Refrein · ruwe schets</strong><small>Daan · dag 01 · 0:46</small></div><em>Start</em></div>${sessionCompleted ? `<div><span>V2</span><div><strong>Antwoordmelodie + tekstvariant</strong><small>${escapeHtml(collaborator.name)} · dag 06 · 0:52</small></div><em>Na sessie</em></div>` : '<div class="version-placeholder"><span>—</span><div><strong>Volgende versie verschijnt na de sessie</strong><small>Een match alleen telt nog niet als nieuw werk.</small></div></div>'}${demoConfirmed ? '<div class="selected"><span>V3</span><div><strong>Eerste gezamenlijke demo</strong><small>Team · dag 18 · 2:37</small></div><em>Door beiden bevestigd</em></div>' : sessionCompleted ? '<div class="version-placeholder"><span>V3</span><div><strong>Demo wacht op bevestiging</strong><small>Een sessie alleen telt nog niet als creatieve uitkomst.</small></div></div>' : ""}</div></section>
+
+      <aside class="credits-checkpoint ${rightsConfirmed ? "is-confirmed" : ""}"><span class="eyebrow">Credits & rechten</span><h2>${rightsConfirmed ? "Credits Card gereed" : demoConfirmed ? "Iedere maker bevestigt zelf" : "Open na de demo"}</h2><p>${rightsConfirmed ? "Beide makers hebben hun rollen en de open rechtenpunten afzonderlijk bevestigd." : demoConfirmed ? "De demo staat vast. De credits blijven een afzonderlijke check per maker." : "Eerst de match, sessie en demo. Daarna worden rollen en toestemming gecontroleerd."}</p><dl><div><dt>${escapeHtml(owner.name)}</dt><dd>Tekst, melodie, productie</dd><span class="credit-state ${ownerCreditsConfirmed ? "is-done" : ""}">${ownerCreditsConfirmed ? "Bevestigd" : "Wacht"}</span></div><div><dt>${escapeHtml(collaborator.name)}</dt><dd>Antwoordmelodie, tekst, zang</dd><span class="credit-state ${collaboratorCreditsConfirmed ? "is-done" : ""}">${collaboratorCreditsConfirmed ? "Bevestigd" : "Wacht"}</span></div><div><dt>Open punt</dt><dd>Master nog afzonderlijk afspreken</dd></div><div><dt>Showcase</dt><dd>${rightsConfirmed ? "Concepttoestemming bevestigd" : "Nog niet door beiden bevestigd"}</dd></div></dl>${rightsConfirmed ? '<div class="confirmed-mark"><span aria-hidden="true">✓</span> Door beide makers bevestigd</div>' : '<p class="checkpoint-note">De grote actiebalk bovenaan leidt je stap voor stap door deze controle.</p>'}</aside>
+
+      <section class="project-result ${demoConfirmed ? "is-unlocked" : ""}"><div><span class="eyebrow">Creatieve uitkomst</span><h2>${demoConfirmed ? "Demo door beiden bevestigd" : sessionCompleted ? "Sessie afgerond, demo nog open" : "Demo nog niet bevestigd"}</h2><p>${demoConfirmed ? rightsConfirmed ? "De demo en Credits Card zijn als twee aparte pilotuitkomsten zichtbaar." : "De demo staat vast; de individuele creditschecks zijn nog open." : sessionCompleted ? "Een afgeronde sessie telt nog niet automatisch als demo." : "Een voorstel of match telt nog niet als afgeronde samenwerking."}</p></div><div class="result-art"><span>FT—01</span><strong>Antwoord<br />in de verte</strong><small>${escapeHtml(owner.name)} × ${escapeHtml(collaborator.name)}</small></div></section>
+    </div></section>
+
+    <section class="section concept-boundary"><div class="shell"><p><strong>Volledig fictief.</strong> Deze projectruimte demonstreert de productlogica. Er bestaan geen echte bestanden, afspraken, splits, inschrijving of prijs.</p></div></section>`;
 }
 
 function filterOptions(values, selected, label) {
@@ -1896,6 +2267,9 @@ function closeMobileMenu({ restoreFocus = false } = {}) {
 function render({ focusMain = window.location.hash !== lastRenderedHash } = {}) {
   const { page, id, subId } = routeInfo();
   if (page === "home") renderHome();
+  else if (page === "challenges" && id && subId === "project") renderChallengeProject(id);
+  else if (page === "challenges" && id) renderChallengeDetail(id);
+  else if (page === "challenges") renderChallenges();
   else if (page === "community" && id === "topic") renderCommunityTopic(subId);
   else if (page === "community" && id === "room") renderClassicCommunityRoom(subId);
   else if (page === "community" && id === "recent") renderClassicCommunityRecent();
@@ -2024,6 +2398,25 @@ function openCloseCall(callId) {
   );
 }
 
+function openChallengeProposal(entryId) {
+  const entry = challengeEntryById(entryId);
+  if (!entry) return;
+  const owner = makerById(entry.makerId);
+  openDialog(
+    dialogShell(
+      "Stel jouw bijdrage voor",
+      `Aan ${owner.name} · ${entry.title}`,
+      `<form id="challenge-proposal-form" class="form-stack" data-entry-id="${escapeHtml(entry.id)}">
+        <div class="proposal-context"><span>Open rol</span><strong>${escapeHtml(entry.need)}</strong><p>Een goed voorstel zegt wat je toevoegt en wat de eerste kleine stap wordt.</p></div>
+        <div class="field"><label for="challenge-role">Jouw rol</label><select id="challenge-role" name="role" required><option value="">Kies een rol</option><option>Vocalist / topliner</option><option>Songwriter / tekstschrijver</option><option>Producer / beatmaker</option><option>Instrumentalist</option><option>Arrangeur / sounddesigner</option></select></div>
+        <div class="field"><label for="challenge-idea">Wat wil je toevoegen?</label><textarea id="challenge-idea" name="idea" required minlength="20" maxlength="280" aria-describedby="challenge-idea-help" placeholder="Bijvoorbeeld: ik schrijf drie korte antwoordregels en neem vóór vrijdag een ruwe dubbel op.">${escapeHtml(entry.offer)}</textarea><p class="field-help" id="challenge-idea-help">Fictieve demo: dit wordt niet opgeslagen of verstuurd.</p></div>
+        <label class="choice"><input type="checkbox" name="available" required /> Ik kan binnen zeven dagen een eerste kleine stap zetten.</label>
+        <div class="dialog-actions"><button class="button button-secondary" type="button" data-action="close-dialog">Annuleren</button><button class="button" type="submit">Verstuur fictief voorstel</button></div>
+      </form>`,
+    ),
+  );
+}
+
 function toast(message) {
   const node = document.createElement("div");
   node.className = "toast";
@@ -2058,6 +2451,31 @@ document.addEventListener("click", (event) => {
     closeDialog();
   } else if (action === "open-conversation") {
     openConversation(actionNode.dataset.targetMakerId, actionNode.dataset.sourceType, actionNode.dataset.sourceId, actionNode.dataset.sourceLabel);
+  } else if (action === "challenge-proposal") {
+    openChallengeProposal(actionNode.dataset.entryId);
+  } else if (action === "accept-challenge-match") {
+    state.challengeJourney.proposalAccepted = true;
+    renderInPlace(".project-next-step");
+    toast("Wederzijdse acceptatie gesimuleerd. De match is nu bevestigd.");
+  } else if (action === "complete-challenge-session") {
+    state.challengeJourney.sessionCompleted = true;
+    renderInPlace(".project-next-step");
+    toast("Sessie fictief afgerond. De demo wacht nog op bevestiging door beide makers.");
+  } else if (action === "confirm-challenge-demo") {
+    if (!state.challengeJourney.sessionCompleted) return;
+    state.challengeJourney.demoConfirmed = true;
+    renderInPlace(".project-next-step");
+    toast("Demobevestiging door beide makers gesimuleerd. De creditscheck staat nu open.");
+  } else if (action === "confirm-owner-credits") {
+    if (!state.challengeJourney.demoConfirmed) return;
+    state.challengeJourney.ownerCreditsConfirmed = true;
+    renderInPlace(".project-next-step");
+    toast("Eerste individuele creditsbevestiging gesimuleerd. De tweede maker wacht nog.");
+  } else if (action === "confirm-collaborator-credits") {
+    if (!state.challengeJourney.demoConfirmed || !state.challengeJourney.ownerCreditsConfirmed) return;
+    state.challengeJourney.collaboratorCreditsConfirmed = true;
+    renderInPlace(".project-next-step");
+    toast("Tweede individuele creditsbevestiging gesimuleerd. De Credits Card is gereed.");
   } else if (action === "new-community-post") {
     openCommunityComposer(actionNode.dataset.room || null);
   } else if (action === "new-comment") {
@@ -2146,7 +2564,24 @@ document.addEventListener("submit", (event) => {
   const form = event.target;
   const data = new FormData(form);
 
-  if (form.id === "community-post-form") {
+  if (form.id === "challenge-proposal-form") {
+    const entry = challengeEntryById(form.dataset.entryId);
+    if (!entry) return;
+    state.challengeJourney = {
+      proposalCreated: true,
+      proposalAccepted: false,
+      sessionCompleted: false,
+      demoConfirmed: false,
+      ownerCreditsConfirmed: false,
+      collaboratorCreditsConfirmed: false,
+      entryId: entry.id,
+      idea: `${String(data.get("role"))}: ${String(data.get("idea")).trim()}`,
+    };
+    closeDialog();
+    window.location.hash = `#/challenges/${entry.challengeId}/project`;
+    render();
+    toast("Fictief voorstel verstuurd. Simuleer nu een bewuste acceptatie door beide makers.");
+  } else if (form.id === "community-post-form") {
     const title = String(data.get("title")).trim();
     const body = String(data.get("body")).trim();
     const prompt = String(data.get("prompt")).trim();

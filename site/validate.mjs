@@ -34,6 +34,7 @@ includesAll(html, [
   'href="#main-content"',
   'id="main-content"',
   'id="primary-nav"',
+  'href="#/challenges"',
   'href="#/community"',
   'id="app-dialog"',
   'aria-live="polite"',
@@ -70,7 +71,9 @@ assert.ok(!/\.community-search input\s*\{[^}]*min-height:\s*(?:[0-3]?\d|4[0-3])p
 
 const makerData = section(js, "const makers = [", "const calls = [");
 const callData = section(js, "const calls = [", "const initialState");
-const categoryData = section(js, "const categories = [", "const makers = [");
+const categoryData = section(js, "const categories = [", "const challenges = [");
+const challengeData = section(js, "const challenges = [", "const featuredChallenge");
+const challengeEntryData = section(js, "const challengeEntries = [", "const makers = [");
 const communityData = section(js, "const communityPosts = [", "const communityTypes = [");
 const roomData = section(js, "const communityRooms = [", "const communityPosts = [");
 const expectedCategories = [
@@ -84,6 +87,24 @@ const expectedCategories = [
 ];
 assert.equal((categoryData.match(/id: "/g) || []).length, 7, "Er moeten exact zeven hoofdrubrieken zijn");
 includesAll(categoryData, expectedCategories, "Zeven hoofdrubrieken");
+assert.equal((challengeData.match(/id: "/g) || []).length, 5, "Er moeten exact vijf challengeformats zijn");
+assert.equal((challengeData.match(/format: "/g) || []).length, 5, "Ieder challengeformat moet een formatlabel hebben");
+assert.equal((challengeData.match(/outcome: "/g) || []).length, 5, "Ieder challengeformat moet een concrete uitkomst hebben");
+assert.equal((challengeData.match(/constraint: "/g) || []).length, 5, "Ieder challengeformat moet een creatieve of juridische grens hebben");
+includesAll(challengeData, [
+  'id: "finish-together"',
+  'id: "genre-switch"',
+  'id: "hook-in-60"',
+  'id: "score-the-scene"',
+  'id: "stage-ready"',
+], "Vijf onderscheidende challengeformats");
+includesAll(challengeEntryData, [
+  'challengeId: "finish-together"',
+  'challengeId: "genre-switch"',
+  'challengeId: "hook-in-60"',
+  'challengeId: "score-the-scene"',
+  'challengeId: "stage-ready"',
+], "Voorbeeldwerk voor ieder challengeformat");
 assert.equal((makerData.match(/badge: "Voorbeeldmaker"/g) || []).length, 12, "Er moeten 12 voorbeeldmakers zijn");
 assert.equal((makerData.match(/portrait: "assets\//g) || []).length, 4, "Vier relevante makerprofielen moeten een definitief rolbeeld gebruiken");
 includesAll(js, [
@@ -186,6 +207,7 @@ assert.ok(!tagStyles.includes("background: var(--coral-soft)"), "Profiel- en opr
 
 includesAll(js, [
   'page === "home"',
+  'page === "challenges"',
   'page === "community"',
   'page === "oproepen"',
   'page === "oproep"',
@@ -193,6 +215,87 @@ includesAll(js, [
   'page === "maker"',
   'page === "dashboard"',
 ], "Publieke routes");
+
+includesAll(js, [
+  "const featuredChallenge = challenges[0]",
+  "function renderChallenges()",
+  "function renderChallengeDetail(challengeId)",
+  "function renderChallengeProject(challengeId)",
+  "Werk komt vóór de match",
+  "Rights Checkpoint",
+  "Conceptgrens",
+  "Volledig fictief.",
+], "Challengegedreven kern, detailreis, projectruimte en eerlijke conceptgrens");
+includesAll(js, [
+  'page === "challenges" && id && subId === "project"',
+  "renderChallengeProject(id)",
+  'page === "challenges" && id',
+  "renderChallengeDetail(id)",
+  'href="#/challenges/${escapeHtml(challenge.id)}"',
+  'href="#/challenges/finish-together/project"',
+], "Challenge-overzicht, detailroutes en projectroute");
+includesAll(js, [
+  "challengeJourney: {",
+  "proposalCreated: false",
+  "proposalAccepted: false",
+  "sessionCompleted: false",
+  "demoConfirmed: false",
+  "ownerCreditsConfirmed: false",
+  "collaboratorCreditsConfirmed: false",
+  "entryId: null",
+  'idea: ""',
+  'data-action="challenge-proposal"',
+  "function openChallengeProposal(entryId)",
+  'id="challenge-proposal-form"',
+  'form.id === "challenge-proposal-form"',
+  "proposalCreated: true",
+  "proposalAccepted: false",
+  "sessionCompleted: false",
+  "demoConfirmed: false",
+  "ownerCreditsConfirmed: false",
+  "collaboratorCreditsConfirmed: false",
+  "entryId: entry.id",
+  'window.location.hash = `#/challenges/${entry.challengeId}/project`',
+], "Bijdragevoorstel van inzending naar een nog te accepteren fictief voorstel");
+includesAll(js, [
+  'action: "accept-challenge-match"',
+  'action === "accept-challenge-match"',
+  "state.challengeJourney.proposalAccepted = true",
+  'action: "complete-challenge-session"',
+  'action === "complete-challenge-session"',
+  "state.challengeJourney.sessionCompleted = true",
+  'action: "confirm-challenge-demo"',
+  'action === "confirm-challenge-demo"',
+  "state.challengeJourney.demoConfirmed = true",
+  'action: "confirm-owner-credits"',
+  'action === "confirm-owner-credits"',
+  "state.challengeJourney.ownerCreditsConfirmed = true",
+  'action: "confirm-collaborator-credits"',
+  'action === "confirm-collaborator-credits"',
+  "state.challengeJourney.collaboratorCreditsConfirmed = true",
+  'data-action="${nextStep.action}"',
+  'class="credits-checkpoint ${rightsConfirmed ? "is-confirmed" : ""}"',
+  'class="project-result ${demoConfirmed ? "is-unlocked" : ""}"',
+  "Credits Card gereed",
+  "Een afgeronde sessie telt nog niet automatisch als demo.",
+  "De demo staat vast; de individuele creditschecks zijn nog open.",
+], "Match, sessie, demo en twee individuele creditsbevestigingen blijven afzonderlijke fictieve stappen");
+includesAll(css, [
+  ".challenge-catalog-item",
+  ".challenge-detail-hero",
+  ".challenge-journey",
+  ".challenge-entry-grid",
+  ".proposal-context",
+  ".project-hero",
+  ".project-progress",
+  ".project-workspace",
+  ".credits-checkpoint",
+  ".credits-checkpoint.is-confirmed",
+  ".project-result:not(.is-unlocked) .result-art",
+], "Challengecatalogus, detailreis, voorstel, projectruimte en Rights Checkpoint-stijlen");
+for (const falseClaim of ["Hotspot by BumaStemra", "De Basis is partner", "in samenwerking met De Basis"]) {
+  assert.ok(!`${html}\n${js}`.includes(falseClaim), `De demo mag geen onbewezen partnerclaim bevatten: ${falseClaim}`);
+}
 
 includesAll(js, [
   "#/community/topic/",
@@ -237,7 +340,7 @@ includesAll(js, [
   "ik kwam je profiel tegen. Heb je zin om even kennis te maken?",
 ], "Menselijke makerstaal in forum en privéberichten");
 assert.ok(
-  !/(gerichte vraag|concrete samenwerking|praat graag verder|bijdrage begint met een bedoeling)/i.test(js),
+  !/(gerichte vraag|concrete samenwerking|praat graag verder|bijdrage begint met een bedoeling)/i.test(`${makerData}\n${callData}\n${communityData}`),
   "Makersteksten mogen niet terugvallen op afstandelijke pitchtaal",
 );
 
@@ -401,6 +504,11 @@ assert.ok(js.includes("dialog.showModal"), "Formulieren moeten in een semantisch
 
 console.log("Hotspot demo-validatie geslaagd:");
 console.log("- JavaScript-syntaxis geldig");
+console.log("- vijf challengeformats met eigen voorbeeldwerk en expliciete grenzen aanwezig");
+console.log("- challengeoverzicht, detailpagina's en projectroute zijn aangesloten");
+console.log("- bijdragevoorstel, wederzijdse acceptatie, sessie en demo blijven afzonderlijke simulatiestappen");
+console.log("- Rights Checkpoint meet twee individuele creditsbevestigingen apart van de creatieve demo-uitkomst");
+console.log("- challenge-, proposal-, project- en checkpoint-selectors aanwezig");
 console.log("- 7 hoofdrubrieken, 12 voorbeeldmakers en 11 demo-oproepen aanwezig");
 console.log("- Bands & formaties bevat vaste band, tijdelijk invallen en projectformatie met eigen filter");
 console.log("- film- en gamecomponisten zijn vindbaar via Muziek voor beeld & media");
