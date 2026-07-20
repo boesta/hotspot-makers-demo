@@ -916,9 +916,33 @@ button[disabled] {
 .challenge-brief {
   padding: clamp(1.5rem, 4vw, 2.5rem);
   color: var(--surface);
-  background: var(--ink);
+  background: var(--clay-dark);
   border-radius: var(--radius-lg);
   transform: rotate(0.45deg);
+}
+
+.challenge-brief dl {
+  margin: var(--space-lg) 0;
+}
+
+.challenge-brief dl div {
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-2xs);
+  padding: var(--space-md) 0;
+  border-bottom-color: oklch(59% 0.06 31);
+}
+
+.challenge-brief dt {
+  color: oklch(86% 0.045 52);
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.challenge-brief dd {
+  min-width: 0;
+  color: var(--surface);
+  line-height: 1.45;
+  overflow-wrap: anywhere;
 }
 
 .challenge-brief h2 {
@@ -927,13 +951,13 @@ button[disabled] {
 }
 
 .challenge-brief p {
-  color: oklch(86% 0.025 252);
+  color: oklch(91% 0.025 52);
 }
 
 .challenge-brief .spotlight-index {
   display: block;
   margin-top: 2rem;
-  color: var(--coral);
+  color: oklch(82% 0.09 31);
 }
 
 .challenge-flow {
