@@ -91,6 +91,7 @@ assert.equal((challengeData.match(/id: "/g) || []).length, 5, "Er moeten exact v
 assert.equal((challengeData.match(/format: "/g) || []).length, 5, "Ieder challengeformat moet een formatlabel hebben");
 assert.equal((challengeData.match(/outcome: "/g) || []).length, 5, "Ieder challengeformat moet een concrete uitkomst hebben");
 assert.equal((challengeData.match(/constraint: "/g) || []).length, 5, "Ieder challengeformat moet een creatieve of juridische grens hebben");
+assert.equal((challengeData.match(/genres: \[/g) || []).length, 5, "Ieder challengeformat moet een herkenbare genre-ingang hebben");
 includesAll(challengeData, [
   'id: "finish-together"',
   'id: "genre-switch"',
@@ -106,6 +107,8 @@ includesAll(challengeEntryData, [
   'challengeId: "stage-ready"',
 ], "Voorbeeldwerk voor ieder challengeformat");
 assert.equal((makerData.match(/badge: "Voorbeeldmaker"/g) || []).length, 12, "Er moeten 12 voorbeeldmakers zijn");
+assert.equal((makerData.match(/exploring: \[/g) || []).length, 12, "Iedere voorbeeldmaker moet genres kunnen benoemen die diegene wil ontdekken");
+assert.equal((challengeEntryData.match(/genres: \[/g) || []).length, 7, "Ieder stuk open challengewerk moet genrecontext hebben");
 assert.equal((makerData.match(/portrait: "assets\//g) || []).length, 4, "Vier relevante makerprofielen moeten een definitief rolbeeld gebruiken");
 includesAll(js, [
   "assets/hotspot-hero-editorial.webp",
@@ -408,7 +411,18 @@ includesAll(js, [
   "Laatste bericht",
 ], "Gecombineerde feed, forumindex en scanbare onderwerpenlijst");
 const communityLandingSource = section(js, "function renderClassicCommunity()", "function renderClassicCommunityRecent()");
-includesAll(communityLandingSource, ["communitySearch()", "unifiedActivitySection()", "communityCollaborationBridge()", "classicForumIndex()", "classicForumHighlights()", "Deel werk of stel een vraag"], "Alles onder één Community-pagina met concrete makeractie");
+includesAll(communityLandingSource, ["communityDiscoveryControls()", "unifiedActivitySection()", "communityCollaborationBridge()", "classicForumIndex()", "classicForumHighlights()", "Deel werk of stel een vraag"], "Alles onder één Community-pagina met concrete makeractie");
+includesAll(js, [
+  "function communityGenres(post)",
+  "function communityGenreFilter()",
+  'id="community-genre"',
+  "state.communityGenre",
+  'name="genre" required',
+  "Wil ontdekken",
+  "Genre-ingang",
+  "Huidige sound",
+  "Buiten je bubbel",
+], "Genres als ontdeklaag in community, challenges, projectruimte, profielen en dashboard");
 includesAll(js, [
   "function communityCollaborationBridge()",
   "Van gesprek naar samenwerking",
@@ -421,6 +435,12 @@ includesAll(css, [
   ".community-collaboration-bridge",
   ".unified-feed-signal",
   ".session-post-confirmation",
+  ".community-discovery-controls",
+  ".community-genre-filter",
+  ".genre-tag-list",
+  ".project-genre-profile",
+  ".profile-genre-groups",
+  ".genre-discovery-panel",
 ], "Leesbare communitybrug, werkstatus en sessiebevestiging");
 assert.ok(!js.includes("function classicForumNav("), "Feed en forum mogen niet achter zichtbare wisseltabs staan");
 assert.ok(!section(js, "function renderClassicCommunityRoom(", "function renderHome(").includes("forum-room-hero"), "Een forumruimte mag geen grote marketinghero gebruiken");
@@ -549,6 +569,7 @@ console.log("- één compacte berichtcomposer opent direct vanuit profiel, onder
 console.log("- forumoverzicht toont ruimtes, open vragen en laatste activiteit in een conventionele tabel");
 console.log("- compacte feed toont vier actuele gesprekken en linkt door naar alle activiteit");
 console.log("- Community toont werkstatussen en een zichtbare route van gesprek naar challenge en gezamenlijk resultaat");
+console.log("- genres verbinden community, challenges, projectruimte, makerprofielen en persoonlijke ontdekking");
 console.log("- roompagina's gebruiken één onderwerpenlijst zonder grote hero of dubbele sidebar");
 console.log("- header, conceptmelding en footer gebruiken compacte pagina-chrome");
 console.log("- lokale Commissioner/Literata-webfonts en warme kleiaccenten vervangen systeemfonts en productblauw");
