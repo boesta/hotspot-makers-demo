@@ -116,6 +116,7 @@ includesAll(js, [
 ], "Definitieve fictieve beeldassets");
 assert.equal((callData.match(/published: /g) || []).length, 11, "Er moeten 11 voorbeeldoproepen zijn");
 assert.ok((communityData.match(/typeLabel: /g) || []).length >= 5, "Er moeten minimaal 5 redactionele communityonderwerpen zijn");
+assert.ok((communityData.match(/workStatus: /g) || []).length >= 5, "Actieve communityvoorbeelden moeten hun muzikale werkstatus benoemen");
 assert.equal((roomData.match(/id: "/g) || []).length, 5, "Er moeten 5 doelgerichte communityruimtes zijn");
 includesAll(communityData, [
   'type: "feedback"',
@@ -407,7 +408,20 @@ includesAll(js, [
   "Laatste bericht",
 ], "Gecombineerde feed, forumindex en scanbare onderwerpenlijst");
 const communityLandingSource = section(js, "function renderClassicCommunity()", "function renderClassicCommunityRecent()");
-includesAll(communityLandingSource, ["communitySearch()", "unifiedActivitySection()", "classicForumIndex()", "classicForumHighlights()"], "Alles onder één Community-pagina");
+includesAll(communityLandingSource, ["communitySearch()", "unifiedActivitySection()", "communityCollaborationBridge()", "classicForumIndex()", "classicForumHighlights()", "Deel werk of stel een vraag"], "Alles onder één Community-pagina met concrete makeractie");
+includesAll(js, [
+  "function communityCollaborationBridge()",
+  "Van gesprek naar samenwerking",
+  "Tweede stem + twee regels tekst",
+  "Demo en credits worden daarna afzonderlijk",
+  'href="#/challenges/finish-together"',
+  "Je fictieve bijdrage staat klaar in deze demosessie",
+], "Zichtbare communitybrug naar samenwerking en sessie-eerlijke feedback");
+includesAll(css, [
+  ".community-collaboration-bridge",
+  ".unified-feed-signal",
+  ".session-post-confirmation",
+], "Leesbare communitybrug, werkstatus en sessiebevestiging");
 assert.ok(!js.includes("function classicForumNav("), "Feed en forum mogen niet achter zichtbare wisseltabs staan");
 assert.ok(!section(js, "function renderClassicCommunityRoom(", "function renderHome(").includes("forum-room-hero"), "Een forumruimte mag geen grote marketinghero gebruiken");
 assert.ok(!section(js, "function renderClassicCommunityRoom(", "function renderHome(").includes("forum-room-index"), "Een forumruimte mag geen dubbele ruimtesidebar gebruiken");
@@ -534,6 +548,7 @@ console.log("- veiligheidsroute, leeftijdskeuze, registratie en e-mailverificati
 console.log("- één compacte berichtcomposer opent direct vanuit profiel, onderwerp en oproep");
 console.log("- forumoverzicht toont ruimtes, open vragen en laatste activiteit in een conventionele tabel");
 console.log("- compacte feed toont vier actuele gesprekken en linkt door naar alle activiteit");
+console.log("- Community toont werkstatussen en een zichtbare route van gesprek naar challenge en gezamenlijk resultaat");
 console.log("- roompagina's gebruiken één onderwerpenlijst zonder grote hero of dubbele sidebar");
 console.log("- header, conceptmelding en footer gebruiken compacte pagina-chrome");
 console.log("- lokale Commissioner/Literata-webfonts en warme kleiaccenten vervangen systeemfonts en productblauw");

@@ -558,6 +558,7 @@ const communityPosts = [
     id: "refrein-zonder-slot",
     type: "feedback",
     typeLabel: "Werk in uitvoering",
+    workStatus: "Feedback op refrein",
     room: "werkbank",
     makerId: "raya",
     title: "Mijn refrein komt nog niet binnen. Horen jullie waarom?",
@@ -577,6 +578,7 @@ const communityPosts = [
     id: "release-nachtlijn",
     type: "release",
     typeLabel: "Nieuwe release",
+    workStatus: "Gezamenlijk resultaat",
     room: "releases",
     makerId: "nina",
     title: "Nachtlijn is uit — bijna alle ritmes komen van het station",
@@ -596,6 +598,7 @@ const communityPosts = [
     id: "credits-voor-de-sessie",
     type: "vraag",
     typeLabel: "Vraag aan makers",
+    workStatus: "Credits vóór de sessie",
     room: "praktijk",
     makerId: "youssef",
     title: "Hoe beginnen jullie over credits zonder dat het meteen zwaar wordt?",
@@ -614,6 +617,7 @@ const communityPosts = [
     id: "maker-lotte",
     type: "maker",
     typeLabel: "Maker in de Hotspot",
+    workStatus: "Mixfeedback aangeboden",
     room: "productie",
     makerId: "lotte",
     title: "Maker in de Hotspot: Lotte Janssen",
@@ -633,6 +637,7 @@ const communityPosts = [
     id: "gitaarhooks-gevraagd",
     type: "samenwerking",
     typeLabel: "Samenwerking gezocht",
+    workStatus: "Gitaarbijdrage gezocht",
     room: "productie",
     makerId: "kai",
     title: "Wie wil gitaar proberen op twee UK-garage schetsen?",
@@ -1127,12 +1132,13 @@ function setDocumentTitle(label) {
 }
 
 function renderHeader() {
+  const { page } = routeInfo();
+  const onCommunity = page === "community";
   headerActions.innerHTML = `
     <a class="button button-secondary" href="#/dashboard">Mijn gesprekken</a>
-    <a class="button" href="#/challenges">Bekijk challenge</a>
+    <a class="button ${onCommunity ? "button-ghost" : ""}" href="#/challenges">${onCommunity ? "Naar challenges" : "Bekijk challenge"}</a>
   `;
 
-  const { page } = routeInfo();
   const navPage = page === "oproep" ? "oproepen" : page === "maker" ? "makers" : page;
   document.querySelectorAll("[data-nav]").forEach((link) => {
     const active = link.dataset.nav === navPage;
@@ -1381,6 +1387,7 @@ function renderCommunityTopic(topicId) {
   const comments = communityComments(post);
   const followed = state.followedTopics.has(post.id);
   const markedUseful = state.usefulPosts.has(post.id);
+  const sessionOnly = state.userCommunityPosts.some((item) => item.id === post.id);
   const related = allCommunityPosts().filter((item) => item.room === post.room && item.id !== post.id).slice(0, 3);
   setDocumentTitle(post.title);
   main.innerHTML = `
@@ -1398,6 +1405,7 @@ function renderCommunityTopic(topicId) {
             <div class="post-author">${post.makerId ? `<a href="#/maker/${post.makerId}" aria-label="Bekijk ${escapeHtml(author.name)}">${avatar(author)}</a>` : avatar(author)}<div><strong>${escapeHtml(author.name)}</strong><span>${escapeHtml(author.roles?.join(" · ") || "Demomaker")} · ${escapeHtml(post.age)}</span></div></div>
             <p class="topic-excerpt">${escapeHtml(post.excerpt)}</p>
             <p class="post-prompt"><strong>${escapeHtml(post.prompt)}</strong></p>
+            ${sessionOnly ? '<div class="session-post-confirmation" role="status"><span aria-hidden="true">✓</span><div><strong>Je fictieve bijdrage staat klaar in deze demosessie.</strong><p>Na verversen verdwijnt dit voorbeeld. Er is niets openbaar geplaatst of opgeslagen.</p><a href="#/challenges/finish-together">Bekijk hoe werk een samenwerking wordt →</a></div></div>' : ""}
             <div class="topic-actions"><button class="post-action" type="button" data-action="toggle-useful" data-post-id="${escapeHtml(post.id)}" aria-pressed="${markedUseful}">${markedUseful ? "✓ Nuttig" : "+ Nuttig"} <b>${post.useful + (markedUseful ? 1 : 0)}</b></button><button class="post-action" type="button" data-action="follow-topic" data-post-id="${escapeHtml(post.id)}" aria-pressed="${followed}">${followed ? "Onderwerp gevolgd" : "Volg onderwerp"}</button>${post.makerId ? directMessageButton(author, "topic", post.id, `Onderwerp: ${post.title}`, "Stuur auteur een privébericht", "post-action") : ""}<a class="post-next" href="${escapeHtml(post.link.href)}">${escapeHtml(post.link.label)} →</a></div>
           </header>
           <section class="thread-replies" aria-labelledby="thread-heading">
@@ -1516,6 +1524,7 @@ function unifiedFeedItem(post) {
   return `<article class="unified-feed-item">
     <a class="unified-feed-avatar" href="${post.makerId ? `#/maker/${post.makerId}` : "#/community"}" aria-label="Bekijk ${escapeHtml(author.name)}">${avatar(author, "small")}</a>
     <div class="unified-feed-copy">
+      <span class="unified-feed-signal">${escapeHtml(post.workStatus || post.typeLabel)}</span>
       <p><strong>${escapeHtml(author.name)}</strong><span> in </span><a href="#/community/room/${room.id}">${escapeHtml(room.label)}</a><span> · ${activityLabel(post)}</span></p>
       <h3><a href="#/community/topic/${post.id}">${escapeHtml(post.title)}</a></h3>
       <p class="unified-feed-excerpt">${escapeHtml(post.excerpt)}</p>
@@ -1532,6 +1541,18 @@ function unifiedActivitySection() {
   return `<section class="unified-activity" aria-labelledby="unified-activity-title">
     <header class="classic-section-head"><div><h2 id="unified-activity-title">${title}</h2><p id="community-summary" aria-live="polite">${note}</p></div>${state.communityQuery ? '<button class="text-button" type="button" data-action="community-reset">Wis zoekopdracht</button>' : '<a class="section-more" href="#/community/recent">Bekijk alles →</a>'}</header>
     <div class="unified-feed-list">${visible.length ? visible.map(unifiedFeedItem).join("") : '<div class="empty-state"><h2>Niets gevonden</h2><p>Probeer een andere maker, ruimte of zoekterm.</p><button class="button button-secondary" type="button" data-action="community-reset">Wis zoekopdracht</button></div>'}</div>
+  </section>`;
+}
+
+function communityCollaborationBridge() {
+  return `<section class="community-collaboration-bridge" aria-labelledby="community-bridge-title">
+    <header><span class="eyebrow">Van gesprek naar samenwerking</span><h2 id="community-bridge-title">Een vraag is pas het begin.</h2><p>Hotspot maakt zichtbaar welke bijdrage ontbreekt en brengt makers daarna naar één klein, gezamenlijk resultaat.</p></header>
+    <ol>
+      <li><b>01 · Gesprek</b><strong>“Het refrein mist iemand die terugzingt.”</strong><span>Daan deelt actueel werk in plaats van een algemeen netwerkbericht.</span></li>
+      <li><b>02 · Open bijdrage</b><strong>Tweede stem + twee regels tekst</strong><span>Een andere maker ziet precies wat die kan toevoegen.</span></li>
+      <li><b>03 · Mogelijk resultaat</b><strong>Eén gezamenlijke demo</strong><span>Demo en credits worden daarna afzonderlijk door beide makers bevestigd.</span></li>
+    </ol>
+    <div class="community-bridge-action"><a class="button" href="#/challenges/finish-together">Bekijk dit open werk</a><small>Fictieve voorbeeldroute · geen echte match, opname of inschrijving</small></div>
   </section>`;
 }
 
@@ -1599,9 +1620,10 @@ function classicForumHighlights() {
 function renderClassicCommunity() {
   setDocumentTitle("Community");
   main.innerHTML = `<section class="classic-forum-page"><div class="shell">
-    <header class="classic-forum-page-head"><div><span class="eyebrow">Makersforum</span><h1>Community</h1><p>Zie wat er nu gebeurt en vind blijvende gesprekken per ruimte.</p></div><button class="button" type="button" data-action="new-community-post">Nieuw onderwerp</button></header>
+    <header class="classic-forum-page-head"><div><span class="eyebrow">Makersforum</span><h1>Community</h1><p>Deel werk, vraag gericht om hulp en ontdek welke bijdrage iets verder kan brengen.</p></div><button class="button" type="button" data-action="new-community-post">Deel werk of stel een vraag</button></header>
     <div class="unified-community-search">${communitySearch()}</div>
     ${unifiedActivitySection()}
+    ${communityCollaborationBridge()}
     ${classicForumIndex()}
     ${classicForumHighlights()}
   </div></section>`;
@@ -1612,7 +1634,7 @@ function renderClassicCommunityRecent() {
   const posts = filteredCommunityPosts();
   main.innerHTML = `<section class="classic-forum-page"><div class="shell">
     <nav class="breadcrumbs" aria-label="Kruimelpad"><a href="#/community">Community</a><span aria-hidden="true">/</span><span>Alle activiteit</span></nav>
-    <header class="classic-forum-page-head is-compact"><div><span class="eyebrow">Makersforum</span><h1>Alle activiteit</h1><p>Alle gesprekken uit de community, met filters voor open en gevolgde onderwerpen.</p></div><button class="button" type="button" data-action="new-community-post">Nieuw onderwerp</button></header>
+    <header class="classic-forum-page-head is-compact"><div><span class="eyebrow">Makersforum</span><h1>Alle activiteit</h1><p>Alle gesprekken uit de community, met filters voor open en gevolgde onderwerpen.</p></div><button class="button" type="button" data-action="new-community-post">Deel werk of stel een vraag</button></header>
     ${classicForumToolbar()}
     <p class="results-summary" id="community-summary" tabindex="-1" aria-live="polite">${posts.length} ${posts.length === 1 ? "onderwerp" : "onderwerpen"}</p>
     ${classicTopicTable(posts, { showRoom: true })}
@@ -1628,7 +1650,7 @@ function renderClassicCommunityRoom(roomId) {
   setDocumentTitle(room.label);
   main.innerHTML = `<section class="classic-forum-page"><div class="shell">
     <nav class="breadcrumbs" aria-label="Kruimelpad"><a href="#/community">Community</a><span aria-hidden="true">/</span><span>${escapeHtml(room.label)}</span></nav>
-    <header class="classic-forum-page-head is-compact"><div><span class="eyebrow">Communityruimte</span><h1>${escapeHtml(room.label)}</h1><p>${escapeHtml(room.description)}</p><span class="classic-room-summary">${stats.total} onderwerpen · ${stats.unanswered} zonder antwoord · laatst actief ${stats.latest ? activityLabel(stats.latest) : "—"}</span></div><div class="classic-forum-actions"><button class="button" type="button" data-action="new-community-post" data-room="${escapeHtml(room.id)}">Nieuw onderwerp</button><button class="text-button" type="button" data-action="follow-room" data-room="${escapeHtml(room.id)}" aria-pressed="${following}">${following ? "✓ Ruimte gevolgd" : "+ Volg ruimte"}</button></div></header>
+    <header class="classic-forum-page-head is-compact"><div><span class="eyebrow">Communityruimte</span><h1>${escapeHtml(room.label)}</h1><p>${escapeHtml(room.description)}</p><span class="classic-room-summary">${stats.total} onderwerpen · ${stats.unanswered} zonder antwoord · laatst actief ${stats.latest ? activityLabel(stats.latest) : "—"}</span></div><div class="classic-forum-actions"><button class="button" type="button" data-action="new-community-post" data-room="${escapeHtml(room.id)}">Deel werk of stel een vraag</button><button class="text-button" type="button" data-action="follow-room" data-room="${escapeHtml(room.id)}" aria-pressed="${following}">${following ? "✓ Ruimte gevolgd" : "+ Volg ruimte"}</button></div></header>
     ${classicForumToolbar()}
     <p class="results-summary" id="community-summary" tabindex="-1" aria-live="polite">${posts.length} ${posts.length === 1 ? "onderwerp" : "onderwerpen"}</p>
     ${classicTopicTable(posts)}
@@ -2345,8 +2367,8 @@ function openConversation(targetMakerId, sourceType = "profile", sourceId = targ
 function openCommunityComposer(roomId = null) {
   openDialog(
     dialogShell(
-      "Start een nieuw onderwerp",
-      "Laat zien waar je aan werkt of stel een vraag aan andere makers.",
+      "Deel werk of stel een vraag",
+      "Maak duidelijk wat je maakt, wat nog ontbreekt en waarop je een reactie zoekt.",
       `<form id="community-post-form" class="form-stack">
         <div class="field"><label for="community-post-type">Soort bijdrage</label><select id="community-post-type" name="type" required>${communityTypes.filter((type) => type.id !== "alles").map((type) => `<option value="${type.id}">${escapeHtml(type.label)}</option>`).join("")}</select></div>
         <div class="field"><label for="community-post-room">Ruimte</label><select id="community-post-room" name="room" required>${communityRooms.map((room) => `<option value="${room.id}" ${room.id === roomId ? "selected" : ""}>${escapeHtml(room.label)}</option>`).join("")}</select></div>
@@ -2626,7 +2648,7 @@ document.addEventListener("submit", (event) => {
     closeDialog();
     window.location.hash = `#/community/topic/${postId}`;
     render();
-    toast("Je fictieve bijdrage ligt op de werktafel. Er is niets opgeslagen.");
+    toast("Fictieve bijdrage geplaatst voor deze demosessie. Na verversen verdwijnt dit voorbeeld.");
   } else if (form.id === "community-reply-form") {
     const reply = String(data.get("reply")).trim();
     const error = form.querySelector("#community-reply-error");
