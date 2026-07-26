@@ -32,6 +32,7 @@ function section(source, start, end) {
 includesAll(html, [
   'lang="nl"',
   'href="#main-content"',
+  'data-action="skip-to-main"',
   'id="main-content"',
   'id="primary-nav"',
   'href="#/challenges"',
@@ -57,6 +58,10 @@ assert.ok(!`${html}\n${js}`.includes("#/veiligheid"), "De verwijderde veiligheid
 for (const removedDemoGate of ["openRegistration", "openVerification", "register-form", "verify-email", "ageGroup", "veiligheidsroute", "18 jaar of ouder", "16 of 17 jaar"]) {
   assert.ok(!`${html}\n${js}`.includes(removedDemoGate), `De directe demo mag oude drempel '${removedDemoGate}' niet bevatten`);
 }
+const declaredActions = [...`${html}\n${js}`.matchAll(/data-action=["']([a-z0-9-]+)["']/g)].map((match) => match[1]);
+const handledActions = [...js.matchAll(/action === ["']([a-z0-9-]+)["']/g)].map((match) => match[1]);
+const unhandledActions = [...new Set(declaredActions.filter((action) => !handledActions.includes(action)))];
+assert.deepEqual(unhandledActions, [], `Iedere zichtbare data-action moet een click-handler hebben: ${unhandledActions.join(", ")}`);
 
 includesAll(css, [
   ":focus-visible",
@@ -237,7 +242,8 @@ includesAll(js, [
   "function renderChallengeDetail(challengeId)",
   "function renderChallengeProject(challengeId)",
   "Werk komt vóór de match",
-  "Credits & rechten",
+  "Wie deed wat?",
+  "Makerskaart",
   "Conceptgrens",
   "Volledig fictief.",
 ], "Challengegedreven kern, detailreis, projectruimte en eerlijke conceptgrens");
@@ -289,12 +295,20 @@ includesAll(js, [
   'action === "confirm-collaborator-credits"',
   "state.challengeJourney.collaboratorCreditsConfirmed = true",
   'data-action="${nextStep.action}"',
-  'class="credits-checkpoint ${rightsConfirmed ? "is-confirmed" : ""}"',
+  'class="credits-checkpoint ${makerTeamConfirmed ? "is-confirmed" : ""}"',
   'class="project-result ${demoConfirmed ? "is-unlocked" : ""}"',
-  "Credits Card gereed",
+  "Makerskaart gereed",
   "Een afgeronde sessie telt nog niet automatisch als demo.",
-  "De demo staat vast; de individuele creditschecks zijn nog open.",
-], "Match, sessie, demo en twee individuele creditsbevestigingen blijven afzonderlijke fictieve stappen");
+  "De demo staat vast; de bevestiging van het makersteam is nog open.",
+], "Match, sessie, demo en twee individuele makersbevestigingen blijven afzonderlijke fictieve stappen");
+includesAll(js, [
+  "Hotspot legt geen auteursrecht, eigendom of officiële verdeling vast.",
+  "Informatie bij BumaStemra",
+  "https://sena.nl/muziekmakers",
+  'rel="noopener noreferrer"',
+  "Tonen op Hotspot",
+  "Officiële registratie",
+], "Officiële rechtenregistratie blijft optionele externe informatie");
 includesAll(css, [
   ".challenge-catalog-item",
   ".challenge-detail-hero",
@@ -307,7 +321,7 @@ includesAll(css, [
   ".credits-checkpoint",
   ".credits-checkpoint.is-confirmed",
   ".project-result:not(.is-unlocked) .result-art",
-], "Challengecatalogus, detailreis, voorstel, projectruimte en Rights Checkpoint-stijlen");
+], "Challengecatalogus, detailreis, voorstel, projectruimte en makersbevestiging-stijlen");
 for (const falseClaim of ["Hotspot by BumaStemra", "De Basis is partner", "in samenwerking met De Basis"]) {
   assert.ok(!`${html}\n${js}`.includes(falseClaim), `De demo mag geen onbewezen partnerclaim bevatten: ${falseClaim}`);
 }
@@ -440,7 +454,7 @@ includesAll(js, [
   "Van eerste schets naar gedeeld resultaat",
   "Open werk",
   "Bijdrage",
-  "Resultaat &amp; credits",
+  "Resultaat &amp; makers",
   'href="#/challenges/finish-together"',
   "Je fictieve bijdrage staat klaar in deze demosessie",
 ], "Zichtbare communitybrug naar samenwerking en sessie-eerlijke feedback");
@@ -487,7 +501,16 @@ includesAll(js, [
   "Waarom deze stap?",
   'class="credits-card"',
   'aria-labelledby="credits-card-title"',
-], "Omkeerbare projectroute en afzonderlijke Credits Card");
+], "Omkeerbare projectroute en afzonderlijke Makerskaart");
+includesAll(js, [
+  'data-action="scroll-to-section"',
+  'data-target="challenge-library"',
+  'data-target="challenge-entries"',
+  'action === "scroll-to-section"',
+  'action === "skip-to-main"',
+  "event.preventDefault()",
+  "target.scrollIntoView",
+], "Hashrouter-veilige sectie- en skiplinks");
 includesAll(js, [
   'id="topic-useful-${escapeHtml(post.id)}"',
   'id="topic-follow-${escapeHtml(post.id)}"',
@@ -531,7 +554,7 @@ includesAll(css, [
   ".challenge-catalog-outcome",
   "overflow: visible",
 ], "Forced-colors, mobiele route, composer en projectartefacten");
-includesAll(js, ["Mijn Hotspot", "function collaborationTimeline()", "Voorbeeld van pilotrapportage", "Werkvragen met open rol", "Credits compleet"], "Persoonlijke samenwerkingsroute en veilige fictieve pilotmeting");
+includesAll(js, ["Mijn Hotspot", "function collaborationTimeline()", "Voorbeeld van pilotrapportage", "Werkvragen met open rol", "Makersteam bevestigd"], "Persoonlijke samenwerkingsroute en veilige fictieve pilotmeting");
 includesAll(css, [".advanced-filters", ".composer-step", ".pilot-report-panel", ".home-open-work-list", ".challenge-support-grid"], "Collaboration-first filters, composer, dashboard en pitchlayout");
 assert.ok(!section(js, "function renderClassicCommunityRoom(", "function renderHome(").includes("forum-room-hero"), "Een forumruimte mag geen grote marketinghero gebruiken");
 assert.ok(!section(js, "function renderClassicCommunityRoom(", "function renderHome(").includes("forum-room-index"), "Een forumruimte mag geen dubbele ruimtesidebar gebruiken");
@@ -621,7 +644,8 @@ assert.ok(js.includes('event.target.closest("#call-filters")'), "Filterevents mo
 assert.ok(js.includes("const categoryInfo = categoryById(call.category)"), "Rubriekfilter mag de actieve filterwaarde niet overschrijven");
 assert.ok(js.includes("main.focus"), "Nieuwe routes moeten toetsenbordfocus naar de hoofdinhoud verplaatsen");
 includesAll(js, ["renderInPlace", "motivation-error", "closeMobileMenu"], "Focus, foutmelding en mobiele navigatie");
-assert.ok(!js.includes('target="_blank"'), "De conceptdemo mag geen fictieve externe links openen");
+assert.equal((js.match(/target="_blank"/g) || []).length, 2, "Alleen de twee officiële informatiebronnen mogen extern openen");
+assert.ok(!js.includes('href="https://example.com'), "Fictieve voorbeeldlinks mogen niet als externe navigatie verschijnen");
 assert.ok(js.includes("dialog.showModal"), "Formulieren moeten in een semantisch modaal venster openen");
 
 console.log("Hotspot demo-validatie geslaagd:");
@@ -629,7 +653,7 @@ console.log("- JavaScript-syntaxis geldig");
 console.log("- vijf challengeformats met eigen voorbeeldwerk en expliciete grenzen aanwezig");
 console.log("- challengeoverzicht, detailpagina's en projectroute zijn aangesloten");
 console.log("- bijdragevoorstel, wederzijdse acceptatie, sessie en demo blijven afzonderlijke simulatiestappen");
-console.log("- Credits & rechten meet twee individuele bevestigingen apart van de creatieve demo-uitkomst");
+console.log("- makersbevestiging meet twee individuele bijdragen apart van de creatieve demo-uitkomst");
 console.log("- challenge-, proposal-, project- en checkpoint-selectors aanwezig");
 console.log("- 7 hoofdrubrieken, 12 voorbeeldmakers en 11 demo-oproepen aanwezig");
 console.log("- Bands & formaties bevat vaste band, tijdelijk invallen en projectformatie met eigen filter");
@@ -657,7 +681,7 @@ console.log("- veiligheidsroute, leeftijdskeuze, registratie en e-mailverificati
 console.log("- één compacte berichtcomposer opent direct vanuit profiel, onderwerp en oproep");
 console.log("- procesoverzicht toont open bijdragen, actieve teams, resultaten en laatste activiteit");
 console.log("- compacte feed toont drie actuele gesprekken en linkt door naar alle activiteit");
-console.log("- Open werk toont de route van werkvraag naar voorstel, match, sessie, demo en credits");
+console.log("- Open werk toont de route van werkvraag naar voorstel, match, sessie, demo en makersteam");
 console.log("- genres verbinden community, challenges, projectruimte, makerprofielen en persoonlijke ontdekking");
 console.log("- fasepagina's gebruiken één scanbare werklijst zonder grote hero of dubbele sidebar");
 console.log("- header, conceptmelding en footer gebruiken compacte pagina-chrome");

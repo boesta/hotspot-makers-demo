@@ -6868,6 +6868,41 @@ dialog {
   min-height: 44px;
 }
 
+.maker-registration-info {
+  margin-top: var(--space-lg);
+  padding-top: var(--space-sm);
+  border-top: 1px solid oklch(85% 0.02 252 / 28%);
+}
+
+.maker-registration-info summary {
+  min-height: 44px;
+  color: var(--surface);
+  font-size: var(--text-meta);
+  font-weight: 850;
+}
+
+.maker-registration-info p {
+  margin: var(--space-sm) 0;
+  color: oklch(90% 0.018 252);
+  font-size: var(--text-meta);
+  line-height: 1.55;
+}
+
+.maker-registration-info > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs) var(--space-lg);
+}
+
+.maker-registration-info a {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  color: var(--surface);
+  font-size: var(--text-meta);
+  font-weight: 800;
+}
+
 .project-why {
   max-width: 62ch;
   margin-top: var(--space-xs);
