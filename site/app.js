@@ -1490,7 +1490,7 @@ function unifiedFeedItem(post) {
     <div class="unified-feed-copy">
       <div class="unified-feed-context"><span class="unified-feed-signal">${escapeHtml(post.workStatus || post.typeLabel)}</span>${genreTags(communityGenres(post), "Genres bij dit gesprek")}</div>
       <p><strong>${escapeHtml(author.name)}</strong><span> in </span><a href="#/community/room/${room.id}">${escapeHtml(room.label)}</a><span> · ${activityLabel(post)}</span></p>
-      <h3><a href="#/community/topic/${post.id}">${escapeHtml(post.title)}</a></h3>
+      <h3><a class="topic-row-primary-link" href="#/community/topic/${post.id}">${escapeHtml(post.title)}</a></h3>
       <p class="unified-feed-excerpt">${escapeHtml(post.excerpt)}</p>
       ${work ? openWorkSummary(work, { compact: true }) : ""}
       <div class="unified-feed-actions"><a class="button button-secondary" href="${work ? openWorkHref(work) : `#/community/topic/${post.id}`}">${work ? "Bekijk wat ontbreekt" : "Open gesprek"}</a><a href="#/community/topic/${post.id}">Lees ${comments.length} ${comments.length === 1 ? "reactie" : "reacties"}</a></div>
@@ -1512,15 +1512,15 @@ function unifiedActivitySection() {
 
 function communityCollaborationBridge() {
   return `<section class="community-collaboration-bridge" aria-labelledby="community-bridge-title">
-    <header><span class="eyebrow">Pilotindicatoren · fictief voorbeeld</span><h2 id="community-bridge-title">Een gesprek telt pas als het tot een concrete bijdrage leidt.</h2><p>Hotspot meet niet hoeveel mensen alleen posten, maar hoeveel werkvragen leiden tot een voorstel, wederzijdse match en afgesproken vervolgstap.</p></header>
+    <header><div><span class="eyebrow">Zo groeit werk</span><h2 id="community-bridge-title">Van eerste schets naar gedeeld resultaat</h2></div><a href="#/challenges/finish-together">Bekijk de volledige route →</a></header>
     <ol>
-      <li><b>01 · Werkvraag</b><strong>Actueel werk op tafel</strong><span>De maker laat horen wat er al ligt.</span></li>
-      <li><b>02 · Open bijdrage</b><strong>Eén rol en klein resultaat</strong><span>Een ander ziet precies wat die kan toevoegen.</span></li>
-      <li><b>03 · Voorstel</b><strong>Bijdrage + eerste stap</strong><span>Geen algemeen “laten we connecten”.</span></li>
-      <li><b>04 · Wederzijdse match</b><strong>Beide makers kiezen bewust</strong><span>Een reactie of bericht telt nog niet.</span></li>
-      <li><b>05 · Sessie</b><strong>Een afspraak met een einde</strong><span>Demo en credits blijven aparte vervolgresultaten.</span></li>
+      <li><b>01</b><strong>Open werk</strong><span>Laat horen wat er ligt.</span></li>
+      <li><b>02</b><strong>Bijdrage</strong><span>Maak de ontbrekende rol concreet.</span></li>
+      <li><b>03</b><strong>Match</strong><span>Beide makers kiezen bewust.</span></li>
+      <li><b>04</b><strong>Sessie</strong><span>Spreek een kleine vervolgstap af.</span></li>
+      <li><b>05</b><strong>Resultaat &amp; credits</strong><span>Bevestig uitkomst en makers apart.</span></li>
     </ol>
-    <div class="community-bridge-action"><a class="button" href="#/challenges/finish-together">Doorloop de bewijsroute</a><small>Fictieve voorbeeldroute · geen echte match, opname of inschrijving</small></div>
+    <p>Een reactie is het begin. Hotspot maakt ook de bijdrage, wederzijdse match en afgesproken uitkomst zichtbaar.</p>
   </section>`;
 }
 
@@ -1555,7 +1555,7 @@ function classicTopicRow(post, { showRoom = false } = {}) {
   return `<article class="classic-topic-row">
     <div class="classic-topic-copy">
       <div class="classic-topic-labels"><span>${escapeHtml(statusLabel)}</span>${communityGenres(post).map((genre) => `<span class="topic-genre">${escapeHtml(genre)}</span>`).join("")}${showRoom && room ? `<a href="#/community/room/${room.id}">${escapeHtml(room.label)}</a>` : ""}${post.archived ? "<b>Archief</b>" : ""}</div>
-      <h2><a href="#/community/topic/${escapeHtml(post.id)}">${escapeHtml(post.title)}</a></h2>
+      <h2><a class="topic-row-primary-link" href="#/community/topic/${escapeHtml(post.id)}">${escapeHtml(post.title)}</a></h2>
       ${work ? `<p class="classic-topic-need"><span>Ontbreekt</span>${escapeHtml(work.missing)}</p>` : ""}
       <small>${escapeHtml(author.name)} · ${escapeHtml(post.age)} · ${comments.length} ${comments.length === 1 ? "reactie" : "reacties"}</small>
     </div>
@@ -1591,8 +1591,8 @@ function renderClassicCommunity() {
   main.innerHTML = `<section class="classic-forum-page"><div class="shell">
     <header class="classic-forum-page-head"><div><span class="eyebrow">Samenwerken begint bij werk</span><h1>Zie wat er al ligt. Voeg iets concreets toe.</h1><p>Van een ruwe schets tot een teamresultaat: kies de fase waarin jij iets kunt bijdragen.</p></div><button class="button" type="button" data-action="new-community-post">Deel open werk</button></header>
     <div class="unified-community-search">${communityDiscoveryControls()}</div>
-    ${unifiedActivitySection()}
     ${communityCollaborationBridge()}
+    ${unifiedActivitySection()}
     ${classicForumIndex()}
     ${classicForumHighlights()}
   </div></section>`;
@@ -2276,10 +2276,8 @@ function openCommunityComposer(roomId = null) {
       "Deel open werk",
       "Laat een andere maker binnen een minuut begrijpen wat die kan toevoegen.",
       `<form id="community-post-form" class="form-stack">
-        <fieldset class="composer-step"><legend><span>1</span> Wat ligt er al?</legend><div class="field"><label for="community-post-title">Werktitel</label><input id="community-post-title" name="title" required minlength="8" maxlength="90" placeholder="Bijvoorbeeld: half refrein met antwoordmelodie" /></div><div class="field"><label for="community-post-body">Huidige schets</label><textarea id="community-post-body" name="body" required minlength="30" maxlength="500" aria-describedby="community-post-help community-post-error" placeholder="Beschrijf wat al staat, hoe lang de schets is en welke keuzes vastliggen."></textarea><p class="field-help" id="community-post-help">Openbaar in deze fictieve demo. Deel geen contactgegevens of externe links.</p><p class="field-error" id="community-post-error" role="alert" hidden></p></div></fieldset>
-        <fieldset class="composer-step"><legend><span>2</span> Welke bijdrage ontbreekt?</legend><div class="field"><label for="community-post-missing">Ontbrekende bijdrage</label><textarea id="community-post-missing" name="missing" required minlength="12" maxlength="220" placeholder="Bijvoorbeeld: een tweede stem die twee regels tekst terugzingt."></textarea></div><div class="field"><label for="community-post-role">Gewenste rol</label><input id="community-post-role" name="role" required minlength="3" maxlength="80" placeholder="Bijvoorbeeld: vocalist / topliner" /></div></fieldset>
-        <fieldset class="composer-step"><legend><span>3</span> Wat is de eerste kleine stap?</legend><div class="field"><label for="community-post-first-step">Eerste stap</label><textarea id="community-post-first-step" name="firstStep" required minlength="12" maxlength="220" placeholder="Bijvoorbeeld: test in één online sessie drie korte antwoordregels."></textarea></div></fieldset>
-        <details class="composer-details"><summary>Genre, discipline en termijn</summary><div><div class="field"><label for="community-post-genre">Genre</label><select id="community-post-genre" name="genre" required><option value="">Kies een genre</option>${unique(["Genrevrij", ...makers.flatMap((maker) => maker.genres)]).map((genre) => `<option value="${escapeHtml(genre)}">${escapeHtml(genre)}</option>`).join("")}</select></div><div class="field"><label for="community-post-discipline">Discipline</label><select id="community-post-discipline" name="discipline" required>${categories.map((category) => `<option>${escapeHtml(category.label)}</option>`).join("")}</select></div><div class="field"><label for="community-post-deadline">Termijn</label><input id="community-post-deadline" name="deadline" required maxlength="60" value="Binnen 7 dagen" /></div><div class="field"><label for="community-post-room">Samenwerkingsfase</label><select id="community-post-room" name="room" required>${communityRooms.map((room) => `<option value="${room.id}" ${room.id === selectedRoom ? "selected" : ""}>${escapeHtml(room.label)}</option>`).join("")}</select></div></div></details>
+        <fieldset class="composer-step"><legend><span>1</span> Deel de kern</legend><div class="field"><label for="community-post-title">Werktitel</label><input id="community-post-title" name="title" required minlength="8" maxlength="90" placeholder="Bijvoorbeeld: half refrein met antwoordmelodie" /></div><div class="field"><label for="community-post-body">Wat ligt er al?</label><textarea id="community-post-body" name="body" required minlength="30" maxlength="500" aria-describedby="community-post-help community-post-error" placeholder="Beschrijf kort de schets en welke keuzes al vastliggen."></textarea><p class="field-help" id="community-post-help">Openbaar in deze fictieve demo. Deel geen contactgegevens of externe links.</p><p class="field-error" id="community-post-error" role="alert" hidden></p></div><div class="field"><label for="community-post-missing">Wat heb je concreet nodig?</label><textarea id="community-post-missing" name="missing" required minlength="12" maxlength="220" placeholder="Bijvoorbeeld: een tweede stem die twee regels tekst terugzingt."></textarea></div></fieldset>
+        <details class="composer-details"><summary>Pas rol, genre, fase of eerste stap aan</summary><p>We hebben bruikbare standaardkeuzes ingevuld. Open dit alleen als je ze wilt verfijnen.</p><div><div class="field"><label for="community-post-role">Gewenste rol</label><input id="community-post-role" name="role" required minlength="3" maxlength="80" value="Maker met passende ervaring" /></div><div class="field"><label for="community-post-first-step">Eerste kleine stap</label><textarea id="community-post-first-step" name="firstStep" required minlength="12" maxlength="220">Reageer kort met wat je wilt toevoegen en hoe je wilt beginnen.</textarea></div><div class="field"><label for="community-post-genre">Genre</label><select id="community-post-genre" name="genre" required>${unique(["Genrevrij", ...makers.flatMap((maker) => maker.genres)]).map((genre) => `<option value="${escapeHtml(genre)}">${escapeHtml(genre)}</option>`).join("")}</select></div><div class="field"><label for="community-post-discipline">Discipline</label><select id="community-post-discipline" name="discipline" required>${categories.map((category) => `<option>${escapeHtml(category.label)}</option>`).join("")}</select></div><div class="field"><label for="community-post-deadline">Termijn</label><input id="community-post-deadline" name="deadline" required maxlength="60" value="Binnen 7 dagen" /></div><div class="field"><label for="community-post-room">Samenwerkingsfase</label><select id="community-post-room" name="room" required>${communityRooms.map((room) => `<option value="${room.id}" ${room.id === selectedRoom ? "selected" : ""}>${escapeHtml(room.label)}</option>`).join("")}</select></div></div></details>
         <div class="dialog-actions"><button class="button button-secondary" type="button" data-action="close-dialog">Blijf kijken</button><button class="button" type="submit">Plaats fictief open werk</button></div>
       </form>`,
     ),
