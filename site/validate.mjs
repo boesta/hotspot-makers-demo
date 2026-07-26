@@ -466,9 +466,50 @@ includesAll(js, [
   'id="community-post-first-step"',
   "Wat heb je concreet nodig?",
   "Pas rol, genre, fase of eerste stap aan",
-  'value="Maker met passende ervaring"',
+  'role: "Maker met passende ervaring"',
+  'id="composer-default-summary"',
+  "Concept hersteld.",
+  "communityDraftFromForm",
   'state.communityView = "actief"',
 ], "Gestructureerde collaboration-first composer");
+includesAll(js, [
+  'id="community-post-title-error"',
+  'id="community-post-body-error"',
+  'id="community-post-missing-error"',
+  'id="community-post-role-error"',
+  'id="community-post-first-step-error"',
+  'aria-errormessage="community-post-title-error"',
+  'data-autofocus',
+], "Veldspecifieke composerfouten en bruikbare dialoogfocus");
+includesAll(js, [
+  'data-action="undo-challenge-step"',
+  'data-action="restart-challenge-journey"',
+  "Waarom deze stap?",
+  'class="credits-card"',
+  'aria-labelledby="credits-card-title"',
+], "Omkeerbare projectroute en afzonderlijke Credits Card");
+includesAll(js, [
+  'id="topic-useful-${escapeHtml(post.id)}"',
+  'id="topic-follow-${escapeHtml(post.id)}"',
+  'id="room-follow-${escapeHtml(room.id)}"',
+  "selectionStart",
+  "document.querySelector(selector)",
+], "Stabiel focusherstel na lokale her-render");
+includesAll(js, [
+  "communitySearchTimer",
+  "window.setTimeout(() =>",
+  "220",
+], "Gedebouncete communityzoekresultaten");
+const communityPrioritySource = section(js, "function renderClassicCommunity()", "function renderClassicCommunityRecent()");
+assert.ok(
+  communityPrioritySource.indexOf("${unifiedActivitySection()}") < communityPrioritySource.indexOf("${communityCollaborationBridge()}"),
+  "Actueel werk moet voor de uitlegroute verschijnen",
+);
+const homeSource = section(js, "function renderHome()", "function challengeCatalogItem(");
+assert.ok(
+  homeSource.indexOf('href="#/challenges/finish-together">Start de voorbeeldreis') < homeSource.indexOf('href="#/community">Bekijk open werk'),
+  "De challenge moet de primaire homepageactie zijn",
+);
 assert.equal(
   (section(js, "function openCommunityComposer(", "function openCommunityReply(").match(/class="composer-step"/g) || []).length,
   1,
@@ -481,6 +522,15 @@ includesAll(css, [
   ".topic-row-primary-link::after",
   ".classic-forum-page .community-genre-filter",
 ], "Forumtypografie, klikbare topicrijen en leesbare filterlabels");
+includesAll(css, [
+  "@media (forced-colors: active)",
+  "outline: 3px solid Highlight",
+  ".project-workspace.has-credits-card",
+  ".credits-card",
+  ".composer-defaults",
+  ".challenge-catalog-outcome",
+  "overflow: visible",
+], "Forced-colors, mobiele route, composer en projectartefacten");
 includesAll(js, ["Mijn Hotspot", "function collaborationTimeline()", "Voorbeeld van pilotrapportage", "Werkvragen met open rol", "Credits compleet"], "Persoonlijke samenwerkingsroute en veilige fictieve pilotmeting");
 includesAll(css, [".advanced-filters", ".composer-step", ".pilot-report-panel", ".home-open-work-list", ".challenge-support-grid"], "Collaboration-first filters, composer, dashboard en pitchlayout");
 assert.ok(!section(js, "function renderClassicCommunityRoom(", "function renderHome(").includes("forum-room-hero"), "Een forumruimte mag geen grote marketinghero gebruiken");

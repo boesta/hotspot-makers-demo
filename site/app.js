@@ -1092,6 +1092,7 @@ const initialState = () => ({
   usefulPosts: new Set(),
   userCommunityPosts: [],
   communityReplies: {},
+  communityDraft: null,
   challengeJourney: {
     proposalCreated: false,
     proposalAccepted: false,
@@ -1106,6 +1107,7 @@ const initialState = () => ({
 
 let state = initialState();
 let lastFocusedElement = null;
+let communitySearchTimer = null;
 
 const main = document.querySelector("#main-content");
 const dialog = document.querySelector("#app-dialog");
@@ -1298,9 +1300,9 @@ function setDocumentTitle(label) {
 
 function renderHeader() {
   const { page } = routeInfo();
-  const onOpenWork = ["community", "oproepen", "oproep"].includes(page);
+  const onChallenge = page === "challenges";
   headerActions.innerHTML = `
-    <a class="button ${onOpenWork ? "button-secondary" : ""}" href="${onOpenWork ? "#/community" : "#/challenges/finish-together"}">${onOpenWork ? "Bekijk open werk" : "Start voorbeeldreis"}</a>
+    <a class="button ${onChallenge ? "button-secondary" : ""}" href="#/challenges/finish-together">${onChallenge ? "Bekijk de challenge" : "Start voorbeeldreis"}</a>
   `;
 
   const navPage = ["oproepen", "oproep"].includes(page) ? "community" : page === "maker" ? "makers" : page;
@@ -1450,7 +1452,7 @@ function renderCommunityTopic(topicId) {
             <p class="post-prompt"><strong>${escapeHtml(post.prompt)}</strong></p>
             ${openWorkSummary(work)}
             ${sessionOnly ? '<div class="session-post-confirmation" role="status"><span aria-hidden="true">✓</span><div><strong>Je fictieve bijdrage staat klaar in deze demosessie.</strong><p>Na verversen verdwijnt dit voorbeeld. Er is niets openbaar geplaatst of opgeslagen.</p><a href="#/challenges/finish-together">Bekijk hoe werk een samenwerking wordt →</a></div></div>' : ""}
-            <div class="topic-actions">${contributionHref ? `<a class="button" href="${contributionHref}">Stel een bijdrage voor</a>` : ""}<button class="post-action" type="button" data-action="toggle-useful" data-post-id="${escapeHtml(post.id)}" aria-pressed="${markedUseful}">${markedUseful ? "✓ Nuttig" : "+ Nuttig"} <b>${post.useful + (markedUseful ? 1 : 0)}</b></button><button class="post-action" type="button" data-action="follow-topic" data-post-id="${escapeHtml(post.id)}" aria-pressed="${followed}">${followed ? "Gevolgd" : "Volg werk"}</button>${post.makerId ? directMessageButton(author, "topic", post.id, `Open werk: ${post.title}`, "Stuur privébericht", "post-action") : ""}</div>
+            <div class="topic-actions">${contributionHref ? `<a class="button" href="${contributionHref}">Stel een bijdrage voor</a>` : ""}<button id="topic-useful-${escapeHtml(post.id)}" class="post-action" type="button" data-action="toggle-useful" data-post-id="${escapeHtml(post.id)}" aria-pressed="${markedUseful}">${markedUseful ? "✓ Nuttig" : "+ Nuttig"} <b>${post.useful + (markedUseful ? 1 : 0)}</b></button><button id="topic-follow-${escapeHtml(post.id)}" class="post-action" type="button" data-action="follow-topic" data-post-id="${escapeHtml(post.id)}" aria-pressed="${followed}">${followed ? "Gevolgd" : "Volg werk"}</button>${post.makerId ? directMessageButton(author, "topic", post.id, `Open werk: ${post.title}`, "Stuur privébericht", "post-action") : ""}</div>
           </header>
           <section class="thread-replies" aria-labelledby="thread-heading">
             <div class="thread-heading"><div><span class="eyebrow">Chronologisch gesprek</span><h2 id="thread-heading">${comments.length} ${comments.length === 1 ? "reactie" : "reacties"}</h2></div><button id="topic-reply-button" class="button" type="button" data-action="new-comment" data-post-id="${escapeHtml(post.id)}">Schrijf een reactie</button></div>
@@ -1591,8 +1593,8 @@ function renderClassicCommunity() {
   main.innerHTML = `<section class="classic-forum-page"><div class="shell">
     <header class="classic-forum-page-head"><div><span class="eyebrow">Samenwerken begint bij werk</span><h1>Zie wat er al ligt. Voeg iets concreets toe.</h1><p>Van een ruwe schets tot een teamresultaat: kies de fase waarin jij iets kunt bijdragen.</p></div><button class="button" type="button" data-action="new-community-post">Deel open werk</button></header>
     <div class="unified-community-search">${communityDiscoveryControls()}</div>
-    ${communityCollaborationBridge()}
     ${unifiedActivitySection()}
+    ${communityCollaborationBridge()}
     ${classicForumIndex()}
     ${classicForumHighlights()}
   </div></section>`;
@@ -1619,7 +1621,7 @@ function renderClassicCommunityRoom(roomId) {
   setDocumentTitle(room.label);
   main.innerHTML = `<section class="classic-forum-page"><div class="shell">
     <nav class="breadcrumbs" aria-label="Kruimelpad"><a href="#/community">Open werk</a><span aria-hidden="true">/</span><span>${escapeHtml(room.label)}</span></nav>
-    <header class="classic-forum-page-head is-compact"><div><span class="eyebrow">Samenwerkingsfase</span><h1>${escapeHtml(room.label)}</h1><p>${escapeHtml(room.description)}</p><span class="classic-room-summary">${stats.openContributions} open bijdragen · ${stats.activeTeams} actieve teams · ${stats.results} resultaten · laatst actief ${stats.latest ? activityLabel(stats.latest) : "—"}</span></div><div class="classic-forum-actions"><button class="button" type="button" data-action="new-community-post" data-room="${escapeHtml(room.id)}">Deel werk in deze fase</button><button class="text-button" type="button" data-action="follow-room" data-room="${escapeHtml(room.id)}" aria-pressed="${following}">${following ? "✓ Fase gevolgd" : "+ Volg deze fase"}</button></div></header>
+    <header class="classic-forum-page-head is-compact"><div><span class="eyebrow">Samenwerkingsfase</span><h1>${escapeHtml(room.label)}</h1><p>${escapeHtml(room.description)}</p><span class="classic-room-summary">${stats.openContributions} open bijdragen · ${stats.activeTeams} actieve teams · ${stats.results} resultaten · laatst actief ${stats.latest ? activityLabel(stats.latest) : "—"}</span></div><div class="classic-forum-actions"><button class="button" type="button" data-action="new-community-post" data-room="${escapeHtml(room.id)}">Deel werk in deze fase</button><button id="room-follow-${escapeHtml(room.id)}" class="text-button" type="button" data-action="follow-room" data-room="${escapeHtml(room.id)}" aria-pressed="${following}">${following ? "✓ Fase gevolgd" : "+ Volg deze fase"}</button></div></header>
     ${classicForumToolbar()}
     <p class="results-summary" id="community-summary" tabindex="-1" aria-live="polite">${posts.length} ${posts.length === 1 ? "onderwerp" : "onderwerpen"}</p>
     ${classicTopicTable(posts)}
@@ -1637,8 +1639,8 @@ function renderHome() {
           <h1>Laat zien wat er ligt. <span>Vind wat nog ontbreekt.</span></h1>
           <p class="lead">Hotspot helpt muziekmakers niet alleen contact te leggen, maar een concrete bijdrage voor te stellen en samen naar een bevestigd resultaat te werken.</p>
           <div class="hero-actions">
-            <a class="button" href="#/community">Bekijk open werk <span aria-hidden="true">→</span></a>
-            <a class="button button-secondary" href="#/challenges/finish-together">Doorloop de challenge</a>
+            <a class="button" href="#/challenges/finish-together">Start de voorbeeldreis <span aria-hidden="true">→</span></a>
+            <a class="button button-secondary" href="#/community">Bekijk open werk</a>
           </div>
           <div class="genre-shortcuts" aria-label="Ontdek open werk per genre">
             <span>Begin bij je geluid</span>
@@ -1810,17 +1812,26 @@ function renderChallengeProject(challengeId) {
           : !collaboratorCreditsConfirmed
             ? { number: "Stap 7 van 7", title: `${collaborator.name} controleert de credits`, body: "De eerste maker heeft bevestigd. De Credits Card wordt pas gereed na het afzonderlijke akkoord van de tweede maker.", action: "confirm-collaborator-credits", label: `Simuleer akkoord van ${collaborator.name}` }
             : { number: "Route afgerond", title: "Demo en credits zijn door beiden bevestigd", body: "De creatieve uitkomst en de Credits Card zijn twee afzonderlijke, zichtbare pilotresultaten.", action: null, label: null };
+  const canStepBack = matchAccepted || sessionCompleted || demoConfirmed || ownerCreditsConfirmed || collaboratorCreditsConfirmed;
+  const whyThisStep = !matchAccepted
+    ? "Een voorstel wordt pas een match wanneer beide makers doel, rol en eerste stap accepteren."
+    : !sessionCompleted
+      ? "Een match bewijst intentie; pas een sessie bewijst dat makers daadwerkelijk samen verdergaan."
+      : !demoConfirmed
+        ? "Een sessie kan ook zonder bruikbare uitkomst eindigen. Daarom bevestigen beide makers de demo apart."
+        : "Creatieve goedkeuring zegt nog niets over rollen of toestemming. Credits blijven daarom een afzonderlijke controle.";
   const nextStepAction = nextStep.action
     ? `<button class="button project-primary-action" type="button" data-action="${nextStep.action}">${escapeHtml(nextStep.label)}</button>`
     : '<span class="project-complete-mark"><b aria-hidden="true">✓</b> Voorbeeldroute voltooid</span>';
+  const projectSecondaryActions = `<div class="project-secondary-actions">${canStepBack ? '<button class="text-button" type="button" data-action="undo-challenge-step">← Vorige stap</button>' : ""}<button class="text-button" type="button" data-action="restart-challenge-journey">Herstart route</button></div>`;
   setDocumentTitle(`Projectruimte · ${challenge.title}`);
   main.innerHTML = `
     <section class="project-hero"><div class="shell"><a class="back-link" href="#/challenges/${escapeHtml(challenge.id)}">← Terug naar ${escapeHtml(challenge.title)}</a><div class="project-hero-grid"><div class="project-hero-copy"><span class="eyebrow">Fictieve projectruimte · ${matchAccepted ? "match bevestigd" : "voorstel ontvangen"}</span><h1>Antwoord in de verte</h1><p class="lead">Van een half refrein naar een mogelijke gezamenlijke demo met een tweede stem die echt antwoord geeft.</p></div><div class="project-team" aria-label="Fictief makersteam"><div>${projectAvatar(owner)}<span><strong>${escapeHtml(owner.name)}</strong>Songwriter / producer</span></div><span class="project-team-plus">+</span><div>${projectAvatar(collaborator)}<span><strong>${escapeHtml(collaborator.name)}</strong>${escapeHtml(collaboratorRole)}</span></div></div></div></div></section>
 
     <section class="project-progress-section"><div class="shell"><ol class="project-progress project-progress-seven"><li class="done"><span>1</span>Bijdrage</li><li class="done"><span>2</span>Open rol</li><li class="done"><span>3</span>Voorstel</li><li class="${progressClass(matchAccepted, !matchAccepted)}"><span>4</span>Match</li><li class="${progressClass(sessionCompleted, matchAccepted && !sessionCompleted)}"><span>5</span>Sessie</li><li class="${progressClass(demoConfirmed, sessionCompleted && !demoConfirmed)}"><span>6</span>Demo</li><li class="${progressClass(rightsConfirmed, demoConfirmed && !rightsConfirmed)}"><span>7</span>Credits</li></ol></div></section>
 
-    <section class="section project-workspace-section"><div class="shell project-workspace">
-      <section class="project-next-step ${rightsConfirmed ? "is-complete" : ""}" tabindex="-1"><div><span>${escapeHtml(nextStep.number)} · Nu te doen</span><h2>${escapeHtml(nextStep.title)}</h2><p>${escapeHtml(nextStep.body)}</p></div><div class="project-next-action">${nextStepAction}<small>Conceptdemo: deze actie wijzigt alleen tijdelijke browserstatus.</small></div></section>
+    <section class="section project-workspace-section"><div class="shell project-workspace ${rightsConfirmed ? "has-credits-card" : ""}">
+      <section class="project-next-step ${rightsConfirmed ? "is-complete" : ""}" tabindex="-1"><div><span>${escapeHtml(nextStep.number)} · Nu te doen</span><h2>${escapeHtml(nextStep.title)}</h2><p>${escapeHtml(nextStep.body)}</p><details class="project-why"><summary>Waarom deze stap?</summary><p>${escapeHtml(whyThisStep)}</p></details></div><div class="project-next-action">${nextStepAction}${projectSecondaryActions}<small>Conceptdemo: deze actie wijzigt alleen tijdelijke browserstatus.</small></div></section>
 
       <section class="project-block project-work-panel"><div class="project-block-head"><div><span class="eyebrow">Werkafspraak</span><h2>Maak het refrein af zonder er een koor van te maken.</h2></div><span class="project-status">${demoConfirmed ? "Demo bevestigd" : sessionCompleted ? "Sessie afgerond" : matchAccepted ? "Match bevestigd" : "Voorstel open"}</span></div><p class="project-goal-copy">De tweede stem reageert inhoudelijk op de laatste regel. Na de sessie kiezen beide makers samen welke take in de demo blijft.</p><div class="project-genre-profile"><div><span>Huidige sound</span>${genreTags(selectedEntry.genres, "Huidige genres van het project")}</div><div><span>Ruimte om te ontdekken</span><strong>${escapeHtml(collaborator.exploring?.[0] || "Een onverwachte genre-invloed")}</strong></div></div><div class="project-agreement"><span><b>Eerste sessie</b>${matchAccepted ? "Donderdag · 19:30" : "Na de match"}</span><span><b>Werkvorm</b>${matchAccepted ? "Online · 90 minuten" : "Nog niet vastgelegd"}</span><span><b>Klein resultaat</b>Één afgemaakt refrein</span></div><div class="project-proposal-summary"><span>${state.challengeJourney.proposalCreated ? "Jouw fictieve voorstel" : "Fictief voorbeeldvoorstel"}</span><strong>${escapeHtml(proposalIdea)}</strong><p>${matchAccepted ? "Dit voorstel is door beide makers geaccepteerd." : "Dit voorstel wacht nog op wederzijdse acceptatie."}</p></div></section>
 
@@ -1829,6 +1840,7 @@ function renderChallengeProject(challengeId) {
       <aside class="credits-checkpoint ${rightsConfirmed ? "is-confirmed" : ""}"><span class="eyebrow">Credits & rechten</span><h2>${rightsConfirmed ? "Credits Card gereed" : demoConfirmed ? "Iedere maker bevestigt zelf" : "Open na de demo"}</h2><p>${rightsConfirmed ? "Beide makers hebben hun rollen en de open rechtenpunten afzonderlijk bevestigd." : demoConfirmed ? "De demo staat vast. De credits blijven een afzonderlijke check per maker." : "Eerst de match, sessie en demo. Daarna worden rollen en toestemming gecontroleerd."}</p><dl><div><dt>${escapeHtml(owner.name)}</dt><dd>Tekst, melodie, productie</dd><span class="credit-state ${ownerCreditsConfirmed ? "is-done" : ""}">${ownerCreditsConfirmed ? "Bevestigd" : "Wacht"}</span></div><div><dt>${escapeHtml(collaborator.name)}</dt><dd>Antwoordmelodie, tekst, zang</dd><span class="credit-state ${collaboratorCreditsConfirmed ? "is-done" : ""}">${collaboratorCreditsConfirmed ? "Bevestigd" : "Wacht"}</span></div><div><dt>Open punt</dt><dd>Master nog afzonderlijk afspreken</dd></div><div><dt>Showcase</dt><dd>${rightsConfirmed ? "Concepttoestemming bevestigd" : "Nog niet door beiden bevestigd"}</dd></div></dl>${rightsConfirmed ? '<div class="confirmed-mark"><span aria-hidden="true">✓</span> Door beide makers bevestigd</div>' : '<p class="checkpoint-note">De grote actiebalk bovenaan leidt je stap voor stap door deze controle.</p>'}</aside>
 
       <section class="project-result ${demoConfirmed ? "is-unlocked" : ""}"><div><span class="eyebrow">Creatieve uitkomst</span><h2>${demoConfirmed ? "Demo door beiden bevestigd" : sessionCompleted ? "Sessie afgerond, demo nog open" : "Demo nog niet bevestigd"}</h2><p>${demoConfirmed ? rightsConfirmed ? "De demo en Credits Card zijn als twee aparte pilotuitkomsten zichtbaar." : "De demo staat vast; de individuele creditschecks zijn nog open." : sessionCompleted ? "Een afgeronde sessie telt nog niet automatisch als demo." : "Een voorstel of match telt nog niet als afgeronde samenwerking."}</p></div><div class="result-art"><span>FT—01</span><strong>Antwoord<br />in de verte</strong><small>${escapeHtml(owner.name)} × ${escapeHtml(collaborator.name)}</small></div></section>
+      ${rightsConfirmed ? `<article class="credits-card" aria-labelledby="credits-card-title"><header><span>Fictief voorbeeld · FT—01</span><strong aria-hidden="true">✓</strong></header><div><span class="eyebrow">Afzonderlijk pilotresultaat</span><h2 id="credits-card-title">Credits Card</h2><p>Antwoord in de verte</p></div><dl><div><dt>${escapeHtml(owner.name)}</dt><dd>Tekst · melodie · productie</dd></div><div><dt>${escapeHtml(collaborator.name)}</dt><dd>Antwoordmelodie · tekst · zang</dd></div><div><dt>Open punt</dt><dd>Master nog afzonderlijk afspreken</dd></div><div><dt>Showcase</dt><dd>Concepttoestemming bevestigd</dd></div></dl><footer>Afzonderlijk bevestigd door beide fictieve makers</footer></article>` : ""}
     </div></section>
 
     <section class="section concept-boundary"><div class="shell"><p><strong>Volledig fictief.</strong> Deze projectruimte demonstreert de productlogica. Er bestaan geen echte bestanden, afspraken, splits, inschrijving of prijs.</p></div></section>`;
@@ -2216,10 +2228,15 @@ function render({ focusMain = window.location.hash !== lastRenderedHash } = {}) 
 
 function renderInPlace(selector = "#dashboard-status") {
   const activeId = document.activeElement?.id;
+  const selectionStart = document.activeElement?.selectionStart;
+  const selectionEnd = document.activeElement?.selectionEnd;
   render({ focusMain: false });
   requestAnimationFrame(() => {
-    const target = activeId ? document.getElementById(activeId) : document.querySelector(selector);
+    const target = (activeId && document.getElementById(activeId)) || document.querySelector(selector);
     target?.focus?.({ preventScroll: true });
+    if (target && typeof target.setSelectionRange === "function" && Number.isInteger(selectionStart) && Number.isInteger(selectionEnd)) {
+      target.setSelectionRange(selectionStart, selectionEnd);
+    }
   });
 }
 
@@ -2228,7 +2245,7 @@ function openDialog(content) {
   dialogContent.innerHTML = content;
   if (typeof dialog.showModal === "function") dialog.showModal();
   else dialog.setAttribute("open", "");
-  requestAnimationFrame(() => dialog.querySelector("input, textarea, select, button")?.focus());
+  requestAnimationFrame(() => dialog.querySelector("[data-autofocus], input, textarea, select, button:not([data-action='close-dialog'])")?.focus());
 }
 
 function closeDialog() {
@@ -2269,15 +2286,58 @@ function openConversation(targetMakerId, sourceType = "profile", sourceId = targ
   );
 }
 
+function communityDraftDefaults(roomId = null) {
+  return {
+    title: "",
+    body: "",
+    missing: "",
+    role: "Maker met passende ervaring",
+    firstStep: "Reageer kort met wat je wilt toevoegen en hoe je wilt beginnen.",
+    genre: "Genrevrij",
+    discipline: categories[0]?.label || "",
+    deadline: "Binnen 7 dagen",
+    room: roomId || "open-werk",
+  };
+}
+
+function communityDraftFromForm(form) {
+  const data = new FormData(form);
+  return Object.fromEntries(["title", "body", "missing", "role", "firstStep", "genre", "discipline", "deadline", "room"].map((key) => [key, String(data.get(key) || "")]));
+}
+
+function updateCommunityDraftSummary() {
+  const form = document.querySelector("#community-post-form");
+  const summary = document.querySelector("#composer-default-summary");
+  if (!form || !summary) return;
+  state.communityDraft = communityDraftFromForm(form);
+  const room = communityRoomById(state.communityDraft.room);
+  summary.textContent = `${state.communityDraft.genre} · ${state.communityDraft.role} · ${state.communityDraft.deadline} · ${room?.label || "Open werk"}`;
+}
+
 function openCommunityComposer(roomId = null) {
-  const selectedRoom = roomId || "open-werk";
+  const hadDraft = Boolean(state.communityDraft);
+  const draft = { ...communityDraftDefaults(roomId), ...(state.communityDraft || {}) };
+  if (roomId && !hadDraft) draft.room = roomId;
   openDialog(
     dialogShell(
       "Deel open werk",
       "Laat een andere maker binnen een minuut begrijpen wat die kan toevoegen.",
       `<form id="community-post-form" class="form-stack">
-        <fieldset class="composer-step"><legend><span>1</span> Deel de kern</legend><div class="field"><label for="community-post-title">Werktitel</label><input id="community-post-title" name="title" required minlength="8" maxlength="90" placeholder="Bijvoorbeeld: half refrein met antwoordmelodie" /></div><div class="field"><label for="community-post-body">Wat ligt er al?</label><textarea id="community-post-body" name="body" required minlength="30" maxlength="500" aria-describedby="community-post-help community-post-error" placeholder="Beschrijf kort de schets en welke keuzes al vastliggen."></textarea><p class="field-help" id="community-post-help">Openbaar in deze fictieve demo. Deel geen contactgegevens of externe links.</p><p class="field-error" id="community-post-error" role="alert" hidden></p></div><div class="field"><label for="community-post-missing">Wat heb je concreet nodig?</label><textarea id="community-post-missing" name="missing" required minlength="12" maxlength="220" placeholder="Bijvoorbeeld: een tweede stem die twee regels tekst terugzingt."></textarea></div></fieldset>
-        <details class="composer-details"><summary>Pas rol, genre, fase of eerste stap aan</summary><p>We hebben bruikbare standaardkeuzes ingevuld. Open dit alleen als je ze wilt verfijnen.</p><div><div class="field"><label for="community-post-role">Gewenste rol</label><input id="community-post-role" name="role" required minlength="3" maxlength="80" value="Maker met passende ervaring" /></div><div class="field"><label for="community-post-first-step">Eerste kleine stap</label><textarea id="community-post-first-step" name="firstStep" required minlength="12" maxlength="220">Reageer kort met wat je wilt toevoegen en hoe je wilt beginnen.</textarea></div><div class="field"><label for="community-post-genre">Genre</label><select id="community-post-genre" name="genre" required>${unique(["Genrevrij", ...makers.flatMap((maker) => maker.genres)]).map((genre) => `<option value="${escapeHtml(genre)}">${escapeHtml(genre)}</option>`).join("")}</select></div><div class="field"><label for="community-post-discipline">Discipline</label><select id="community-post-discipline" name="discipline" required>${categories.map((category) => `<option>${escapeHtml(category.label)}</option>`).join("")}</select></div><div class="field"><label for="community-post-deadline">Termijn</label><input id="community-post-deadline" name="deadline" required maxlength="60" value="Binnen 7 dagen" /></div><div class="field"><label for="community-post-room">Samenwerkingsfase</label><select id="community-post-room" name="room" required>${communityRooms.map((room) => `<option value="${room.id}" ${room.id === selectedRoom ? "selected" : ""}>${escapeHtml(room.label)}</option>`).join("")}</select></div></div></details>
+        ${hadDraft ? '<p class="composer-recovery" role="status"><strong>Concept hersteld.</strong> Dit tijdelijke concept verdwijnt bij verversen.</p>' : ""}
+        <fieldset class="composer-step"><legend><span>1</span> Deel de kern</legend>
+          <div class="field"><label for="community-post-title">Werktitel</label><input id="community-post-title" name="title" required minlength="8" maxlength="90" value="${escapeHtml(draft.title)}" placeholder="Bijvoorbeeld: half refrein met antwoordmelodie" data-autofocus aria-describedby="community-post-title-error" aria-errormessage="community-post-title-error" /><p class="field-error" id="community-post-title-error" role="alert" hidden></p></div>
+          <div class="field"><label for="community-post-body">Wat ligt er al?</label><textarea id="community-post-body" name="body" required minlength="30" maxlength="500" aria-describedby="community-post-help community-post-body-error" aria-errormessage="community-post-body-error" placeholder="Beschrijf kort de schets en welke keuzes al vastliggen.">${escapeHtml(draft.body)}</textarea><p class="field-help" id="community-post-help">Openbaar in deze fictieve demo. Deel geen contactgegevens of externe links.</p><p class="field-error" id="community-post-body-error" role="alert" hidden></p></div>
+          <div class="field"><label for="community-post-missing">Wat heb je concreet nodig?</label><textarea id="community-post-missing" name="missing" required minlength="12" maxlength="220" aria-describedby="community-post-missing-error" aria-errormessage="community-post-missing-error" placeholder="Bijvoorbeeld: een tweede stem die twee regels tekst terugzingt.">${escapeHtml(draft.missing)}</textarea><p class="field-error" id="community-post-missing-error" role="alert" hidden></p></div>
+        </fieldset>
+        <div class="composer-defaults"><span>Ingevuld voor jou</span><strong id="composer-default-summary">${escapeHtml(draft.genre)} · ${escapeHtml(draft.role)} · ${escapeHtml(draft.deadline)} · ${escapeHtml(communityRoomById(draft.room)?.label || "Open werk")}</strong></div>
+        <details class="composer-details"><summary>Pas rol, genre, fase of eerste stap aan</summary><p>We hebben bruikbare standaardkeuzes ingevuld. Open dit alleen als je ze wilt verfijnen.</p><div>
+          <div class="field"><label for="community-post-role">Gewenste rol</label><input id="community-post-role" name="role" required minlength="3" maxlength="80" value="${escapeHtml(draft.role)}" aria-describedby="community-post-role-error" aria-errormessage="community-post-role-error" /><p class="field-error" id="community-post-role-error" role="alert" hidden></p></div>
+          <div class="field"><label for="community-post-first-step">Eerste kleine stap</label><textarea id="community-post-first-step" name="firstStep" required minlength="12" maxlength="220" aria-describedby="community-post-first-step-error" aria-errormessage="community-post-first-step-error">${escapeHtml(draft.firstStep)}</textarea><p class="field-error" id="community-post-first-step-error" role="alert" hidden></p></div>
+          <div class="field"><label for="community-post-genre">Genre</label><select id="community-post-genre" name="genre" required>${unique(["Genrevrij", ...makers.flatMap((maker) => maker.genres)]).map((genre) => `<option value="${escapeHtml(genre)}" ${genre === draft.genre ? "selected" : ""}>${escapeHtml(genre)}</option>`).join("")}</select></div>
+          <div class="field"><label for="community-post-discipline">Discipline</label><select id="community-post-discipline" name="discipline" required>${categories.map((category) => `<option ${category.label === draft.discipline ? "selected" : ""}>${escapeHtml(category.label)}</option>`).join("")}</select></div>
+          <div class="field"><label for="community-post-deadline">Termijn</label><input id="community-post-deadline" name="deadline" required maxlength="60" value="${escapeHtml(draft.deadline)}" /></div>
+          <div class="field"><label for="community-post-room">Samenwerkingsfase</label><select id="community-post-room" name="room" required>${communityRooms.map((room) => `<option value="${room.id}" ${room.id === draft.room ? "selected" : ""}>${escapeHtml(room.label)}</option>`).join("")}</select></div>
+        </div></details>
         <div class="dialog-actions"><button class="button button-secondary" type="button" data-action="close-dialog">Blijf kijken</button><button class="button" type="submit">Plaats fictief open werk</button></div>
       </form>`,
     ),
@@ -2401,6 +2461,25 @@ document.addEventListener("click", (event) => {
     state.challengeJourney.collaboratorCreditsConfirmed = true;
     renderInPlace(".project-next-step");
     toast("Tweede individuele creditsbevestiging gesimuleerd. De Credits Card is gereed.");
+  } else if (action === "undo-challenge-step") {
+    const journey = state.challengeJourney;
+    if (journey.collaboratorCreditsConfirmed) journey.collaboratorCreditsConfirmed = false;
+    else if (journey.ownerCreditsConfirmed) journey.ownerCreditsConfirmed = false;
+    else if (journey.demoConfirmed) journey.demoConfirmed = false;
+    else if (journey.sessionCompleted) journey.sessionCompleted = false;
+    else if (journey.proposalAccepted) journey.proposalAccepted = false;
+    renderInPlace(".project-next-step");
+    toast("De vorige fictieve stap is hersteld.");
+  } else if (action === "restart-challenge-journey") {
+    Object.assign(state.challengeJourney, {
+      proposalAccepted: false,
+      sessionCompleted: false,
+      demoConfirmed: false,
+      ownerCreditsConfirmed: false,
+      collaboratorCreditsConfirmed: false,
+    });
+    renderInPlace(".project-next-step");
+    toast("De voorbeeldroute begint opnieuw bij de wederzijdse match.");
   } else if (action === "new-community-post") {
     openCommunityComposer(actionNode.dataset.room || null);
   } else if (action === "new-comment") {
@@ -2409,18 +2488,18 @@ document.addEventListener("click", (event) => {
     const postId = actionNode.dataset.postId;
     if (state.usefulPosts.has(postId)) state.usefulPosts.delete(postId);
     else state.usefulPosts.add(postId);
-    renderInPlace();
+    renderInPlace(`#topic-useful-${CSS.escape(postId)}`);
   } else if (action === "follow-topic") {
     const postId = actionNode.dataset.postId;
     if (state.followedTopics.has(postId)) state.followedTopics.delete(postId);
     else state.followedTopics.add(postId);
-    renderInPlace();
+    renderInPlace(`#topic-follow-${CSS.escape(postId)}`);
     toast(state.followedTopics.has(postId) ? "Onderwerp gevolgd. Nieuwe activiteit verschijnt onder Volgend." : "Onderwerp niet meer gevolgd.");
   } else if (action === "follow-room") {
     const roomId = actionNode.dataset.room;
     if (state.followedRooms.has(roomId)) state.followedRooms.delete(roomId);
     else state.followedRooms.add(roomId);
-    renderInPlace();
+    renderInPlace(`#room-follow-${CSS.escape(roomId)}`);
     toast(state.followedRooms.has(roomId) ? "Ruimte gevolgd." : "Ruimte niet meer gevolgd.");
   } else if (action === "community-view") {
     state.communityView = actionNode.dataset.view;
@@ -2503,20 +2582,24 @@ document.addEventListener("submit", (event) => {
     const deadline = String(data.get("deadline")).trim();
     const discipline = String(data.get("discipline")).trim();
     const room = String(data.get("room"));
-    const error = form.querySelector("#community-post-error");
     const publicFields = [
-      [title, "#community-post-title"],
-      [body, "#community-post-body"],
-      [missing, "#community-post-missing"],
-      [role, "#community-post-role"],
-      [firstStep, "#community-post-first-step"],
+      [title, "#community-post-title", "#community-post-title-error"],
+      [body, "#community-post-body", "#community-post-body-error"],
+      [missing, "#community-post-missing", "#community-post-missing-error"],
+      [role, "#community-post-role", "#community-post-role-error"],
+      [firstStep, "#community-post-first-step", "#community-post-first-step-error"],
     ];
-    const unsafeSelector = publicFields.find(([value]) => containsDirectContactDetails(value))?.[1];
-    const unsafeField = unsafeSelector ? form.querySelector(unsafeSelector) : null;
+    form.querySelectorAll(".field-error").forEach((error) => {
+      error.hidden = true;
+      error.textContent = "";
+    });
+    const unsafeEntry = publicFields.find(([value]) => containsDirectContactDetails(value));
+    const unsafeField = unsafeEntry ? form.querySelector(unsafeEntry[1]) : null;
+    const unsafeError = unsafeEntry ? form.querySelector(unsafeEntry[2]) : null;
     if (unsafeField) {
       unsafeField.setAttribute("aria-invalid", "true");
-      error.hidden = false;
-      error.textContent = "Verwijder contactgegevens, social handles en externe links uit je open werk.";
+      unsafeError.hidden = false;
+      unsafeError.textContent = "Verwijder contactgegevens, social handles en externe links uit dit veld.";
       unsafeField.focus();
       return;
     }
@@ -2552,6 +2635,7 @@ document.addEventListener("submit", (event) => {
     state.communityView = "actief";
     state.communityQuery = "";
     state.communityGenre = "";
+    state.communityDraft = null;
     closeDialog();
     window.location.hash = `#/community/topic/${postId}`;
     render();
@@ -2616,7 +2700,10 @@ document.addEventListener("submit", (event) => {
 document.addEventListener("input", (event) => {
   if (event.target.id === "community-search") {
     state.communityQuery = event.target.value;
-    renderInPlace("#community-summary");
+    window.clearTimeout(communitySearchTimer);
+    communitySearchTimer = window.setTimeout(() => {
+      if (routeInfo().page === "community") renderInPlace("#community-search");
+    }, 220);
   }
   if (event.target.id === "community-genre") {
     state.communityGenre = event.target.value;
@@ -2630,7 +2717,7 @@ document.addEventListener("input", (event) => {
       error.textContent = "";
     }
   }
-  if (["community-post-body", "community-post-missing", "community-post-role", "community-post-first-step", "community-reply"].includes(event.target.id)) {
+  if (["community-post-title", "community-post-body", "community-post-missing", "community-post-role", "community-post-first-step", "community-reply"].includes(event.target.id)) {
     event.target.removeAttribute("aria-invalid");
     const error = event.target.parentElement.querySelector(".field-error");
     if (error) {
@@ -2638,6 +2725,7 @@ document.addEventListener("input", (event) => {
       error.textContent = "";
     }
   }
+  if (event.target.closest("#community-post-form")) updateCommunityDraftSummary();
   if (event.target.closest("#call-filters")) {
     state.filters[event.target.name] = event.target.value;
     const showInstrument = ["zang", "live", "band"].includes(state.filters.category) || ["Bassist", "Cellist", "Drummer", "Gitarist", "Toetsenist", "Vocalist"].includes(state.filters.role);
@@ -2665,6 +2753,10 @@ document.addEventListener("input", (event) => {
     summary.textContent = `${filtered.length} van ${makers.length} demoprofielen gevonden`;
     grid.innerHTML = filtered.length ? filtered.map(makerCard).join("") : '<div class="empty-state"><h2>Geen makers gevonden</h2><p>Probeer een andere zoekterm.</p></div>';
   }
+});
+
+document.addEventListener("change", (event) => {
+  if (event.target.closest("#community-post-form")) updateCommunityDraftSummary();
 });
 
 dialog.addEventListener("click", (event) => {
