@@ -45,7 +45,7 @@ includesAll(html, [
 
 includesAll(html, ['class="demo-badge"', 'class="shell footer-compact"'], "Compacte header en footer");
 assert.ok(!html.includes('class="demo-ribbon"'), "De conceptmelding mag geen extra paginabrede balk meer innemen");
-includesAll(css, [".classic-forum-page", ".classic-forum-table", ".classic-topic-table", ".footer-compact", "min-height: 56px"], "Forum-first layout en compacte pagina-chrome");
+includesAll(css, [".classic-forum-page", ".classic-forum-table", ".classic-topic-table", ".open-work-summary", ".footer-compact"], "Collaboration-first layout en compacte pagina-chrome");
 includesAll(css, ["Hotspot Sans", "Hotspot Serif", "commissioner-latin-variable.woff2", "literata-latin-variable.woff2", "--clay", "--clay-dark", "--clay-soft"], "Lokale typografie en warme accentkleur");
 assert.ok(commissionerFont.byteLength > 30_000 && literataFont.byteLength > 40_000, "Beide lokale webfonts moeten volledig aanwezig zijn");
 assert.ok(!/Aptos|Corbel|--blue|rgb\(27 92 255/i.test(css), "Systeemfontkeuzes en het oude productblauw mogen niet terugkeren");
@@ -70,7 +70,8 @@ assert.ok(!/\.header-actions \.button\s*\{[^}]*min-height:\s*(?:[0-3]?\d|4[0-3])
 assert.ok(!/\.community-search input\s*\{[^}]*min-height:\s*(?:[0-3]?\d|4[0-3])px/s.test(css), "Communityzoeken moet minimaal 44px hoog zijn");
 
 const makerData = section(js, "const makers = [", "const calls = [");
-const callData = section(js, "const calls = [", "const initialState");
+const callData = section(js, "const calls = [", "const openWorkItems = [");
+const openWorkData = section(js, "const openWorkItems = [", "const communityRooms = [");
 const categoryData = section(js, "const categories = [", "const challenges = [");
 const challengeData = section(js, "const challenges = [", "const featuredChallenge");
 const challengeEntryData = section(js, "const challengeEntries = [", "const makers = [");
@@ -87,28 +88,49 @@ const expectedCategories = [
 ];
 assert.equal((categoryData.match(/id: "/g) || []).length, 7, "Er moeten exact zeven hoofdrubrieken zijn");
 includesAll(categoryData, expectedCategories, "Zeven hoofdrubrieken");
-assert.equal((challengeData.match(/id: "/g) || []).length, 5, "Er moeten exact vijf challengeformats zijn");
-assert.equal((challengeData.match(/format: "/g) || []).length, 5, "Ieder challengeformat moet een formatlabel hebben");
-assert.equal((challengeData.match(/outcome: "/g) || []).length, 5, "Ieder challengeformat moet een concrete uitkomst hebben");
-assert.equal((challengeData.match(/constraint: "/g) || []).length, 5, "Ieder challengeformat moet een creatieve of juridische grens hebben");
-assert.equal((challengeData.match(/genres: \[/g) || []).length, 5, "Ieder challengeformat moet een herkenbare genre-ingang hebben");
+assert.equal((challengeData.match(/id: "/g) || []).length, 10, "Er moeten exact tien challengeformats zijn");
+assert.equal((challengeData.match(/format: "/g) || []).length, 10, "Ieder challengeformat moet een formatlabel hebben");
+assert.equal((challengeData.match(/outcome: "/g) || []).length, 10, "Ieder challengeformat moet een concrete uitkomst hebben");
+assert.equal((challengeData.match(/constraint: "/g) || []).length, 10, "Ieder challengeformat moet een creatieve of juridische grens hebben");
+assert.equal((challengeData.match(/genres: \[/g) || []).length, 10, "Ieder challengeformat moet een herkenbare genre-ingang hebben");
+assert.equal((challengeData.match(/participation: "/g) || []).length, 10, "Ieder challengeformat moet een deelnamevorm hebben");
 includesAll(challengeData, [
   'id: "finish-together"',
+  'id: "finish-my-demo"',
+  'id: "pass-the-track"',
+  'id: "blind-collab"',
+  'id: "one-source-many-songs"',
   'id: "genre-switch"',
   'id: "hook-in-60"',
   'id: "score-the-scene"',
-  'id: "stage-ready"',
-], "Vijf onderscheidende challengeformats");
+  'id: "one-month-one-song"',
+  'id: "first-spin"',
+], "Tien onderscheidende challengeformats");
 includesAll(challengeEntryData, [
   'challengeId: "finish-together"',
+  'challengeId: "finish-my-demo"',
+  'challengeId: "pass-the-track"',
+  'challengeId: "blind-collab"',
+  'challengeId: "one-source-many-songs"',
   'challengeId: "genre-switch"',
   'challengeId: "hook-in-60"',
   'challengeId: "score-the-scene"',
-  'challengeId: "stage-ready"',
+  'challengeId: "one-month-one-song"',
+  'challengeId: "first-spin"',
 ], "Voorbeeldwerk voor ieder challengeformat");
+includesAll(challengeData, [
+  'partner: "Northlight Records · fictief label"',
+  "Labelrelease via Northlight Records",
+  "de labelrelease bestaan uitsluitend binnen de conceptdemo",
+], "One Month, One Song toont een volledig fictieve labelsamenwerking met release");
+includesAll(challengeData, [
+  'partner: "Hotspot Radio · fictief radiostation"',
+  "Airplay + studio-interview bij Hotspot Radio",
+  "uitzending en airplay bestaan uitsluitend binnen de conceptdemo",
+], "First Spin toont een volledig fictieve radiopartnersamenwerking met expliciete airplay");
 assert.equal((makerData.match(/badge: "Voorbeeldmaker"/g) || []).length, 12, "Er moeten 12 voorbeeldmakers zijn");
 assert.equal((makerData.match(/exploring: \[/g) || []).length, 12, "Iedere voorbeeldmaker moet genres kunnen benoemen die diegene wil ontdekken");
-assert.equal((challengeEntryData.match(/genres: \[/g) || []).length, 7, "Ieder stuk open challengewerk moet genrecontext hebben");
+assert.equal((challengeEntryData.match(/genres: \[/g) || []).length, 12, "Ieder stuk open challengewerk moet genrecontext hebben");
 assert.equal((makerData.match(/portrait: "assets\//g) || []).length, 4, "Vier relevante makerprofielen moeten een definitief rolbeeld gebruiken");
 includesAll(js, [
   "assets/hotspot-hero-editorial.webp",
@@ -125,10 +147,20 @@ includesAll(communityData, [
   'type: "feedback"',
   'type: "release"',
   'type: "vraag"',
-  'type: "maker"',
   'type: "samenwerking"',
   "comments:",
 ], "Gestructureerde communityfeed");
+includesAll(roomData, [
+  'id: "open-werk"',
+  'id: "bijdragen"',
+  'id: "samen-maken"',
+  'id: "resultaten"',
+  'id: "afspraken"',
+], "Vijf procesgerichte samenwerkingsruimtes");
+includesAll(openWorkData, ["existing:", "missing:", "role:", "firstStep:", "deadline:", "challengeEntryId:", "callId:", "communityPostId:"], "Centraal open-werkmodel verbindt routes");
+for (const oldRoom of ['room: "werkbank"', 'room: "releases"', 'room: "songwriting"', 'room: "productie"', 'room: "praktijk"']) {
+  assert.ok(!communityData.includes(oldRoom), `Oude forumruimte moet uit voorbeeldposts verdwijnen: ${oldRoom}`);
+}
 assert.ok(
   /archiv(?:e|ed|edAt|ed:)|older|histor/i.test(communityData),
   "Communitydata moet herkenbare oudere of gearchiveerde onderwerpen bevatten",
@@ -149,17 +181,17 @@ assert.ok(
 );
 
 includesAll(js, [
-  "Maker in de Hotspot",
-  "Release in de Hotspot",
-  "Oproep in de Hotspot",
+  "Van open werk naar gezamenlijke muziek",
+  "Drie werken. Drie concrete openingen.",
+  "Waarom dit steunbaar kan zijn",
   'data-action="filter-genre"',
-  'data-action="filter-category"',
   'class="field genre-field"',
   'class="field instrument-filter',
   'class="field formation-filter',
+  'class="advanced-filters"',
   "showInstrument",
   "showFormation",
-], "Homepage, genre en optionele instrumentfilter");
+], "Collaboration-first homepage, genre en progressieve filters");
 
 function oklchToken(name) {
   const match = css.match(new RegExp(`--${name}:\\s*oklch\\((\\d+(?:\\.\\d+)?)%\\s+(\\d+(?:\\.\\d+)?)\\s+(\\d+(?:\\.\\d+)?)\\)`));
@@ -225,8 +257,11 @@ includesAll(js, [
   "function renderChallenges()",
   "function renderChallengeDetail(challengeId)",
   "function renderChallengeProject(challengeId)",
+  "participation:",
+  "Fictieve prijs",
+  "Deze prijs bestaat niet en kan niet worden gewonnen in de conceptdemo.",
   "Werk komt vóór de match",
-  "Rights Checkpoint",
+  "Credits & rechten",
   "Conceptgrens",
   "Volledig fictief.",
 ], "Challengegedreven kern, detailreis, projectruimte en eerlijke conceptgrens");
@@ -320,8 +355,8 @@ assert.ok(/followed(?:Topics|Rooms)|following|isFollowed/.test(js), "De weergave
 assert.ok(/id=["']community-search["']/.test(js), "Community moet een herkenbaar zoekveld hebben");
 assert.ok(/community(?:Query|Search)|searchCommunity/.test(js), "Communityzoekterm moet worden verwerkt");
 assert.ok(
-  /title[\s\S]{0,300}body[\s\S]{0,300}(?:tags|room)|(?:tags|room)[\s\S]{0,300}title/.test(js),
-  "Communityzoeken moet meer dan alleen de onderwerptitel doorzoeken",
+  /post\.missing[\s\S]{0,180}post\.role[\s\S]{0,180}post\.firstStep/.test(js),
+  "Open-werkzoeken moet ontbrekende bijdrage, rol en eerste stap doorzoeken",
 );
 assert.ok(
   /archiv(?:e|ed|edAt|ed:)[\s\S]{0,1000}(?:communityQuery|search)|(?:communityQuery|search)[\s\S]{0,1000}archiv(?:e|ed|edAt|ed:)/i.test(js),
@@ -340,7 +375,7 @@ assert.ok(
 includesAll(js, [
   "ik hoor het zelf niet meer",
   "Wat hoor jij, en wat zou je zelf proberen?",
-  "ik zag je oproep. Volgens mij zou dit kunnen passen",
+  "ik wil ${work ? work.role.toLocaleLowerCase",
   "ik kwam je profiel tegen. Heb je zin om even kennis te maken?",
 ], "Menselijke makerstaal in forum en privéberichten");
 assert.ok(
@@ -407,11 +442,12 @@ includesAll(js, [
   'class="classic-topic-table"',
   "Nu actief",
   "Bekijk alles",
-  "Open vragen",
-  "Laatste bericht",
-], "Gecombineerde feed, forumindex en scanbare onderwerpenlijst");
+  "Open bijdragen",
+  "Actieve teams",
+  "Resultaten",
+], "Gecombineerde werkfeed, procesindex en scanbare onderwerpenlijst");
 const communityLandingSource = section(js, "function renderClassicCommunity()", "function renderClassicCommunityRecent()");
-includesAll(communityLandingSource, ["communityDiscoveryControls()", "unifiedActivitySection()", "communityCollaborationBridge()", "classicForumIndex()", "classicForumHighlights()", "Deel werk of stel een vraag"], "Alles onder één Community-pagina met concrete makeractie");
+includesAll(communityLandingSource, ["communityDiscoveryControls()", "unifiedActivitySection()", "communityCollaborationBridge()", "classicForumIndex()", "classicForumHighlights()", "Deel open werk"], "Alles onder één Open werk-pagina met concrete makeractie");
 includesAll(js, [
   "function communityGenres(post)",
   "function communityGenreFilter()",
@@ -425,9 +461,9 @@ includesAll(js, [
 ], "Genres als ontdeklaag in community, challenges, projectruimte, profielen en dashboard");
 includesAll(js, [
   "function communityCollaborationBridge()",
-  "Van gesprek naar samenwerking",
-  "Tweede stem + twee regels tekst",
-  "Demo en credits worden daarna afzonderlijk",
+  "Een gesprek telt pas als het tot een concrete bijdrage leidt",
+  "Wederzijdse match",
+  "Demo en credits blijven aparte vervolgresultaten",
   'href="#/challenges/finish-together"',
   "Je fictieve bijdrage staat klaar in deze demosessie",
 ], "Zichtbare communitybrug naar samenwerking en sessie-eerlijke feedback");
@@ -443,6 +479,20 @@ includesAll(css, [
   ".genre-discovery-panel",
 ], "Leesbare communitybrug, werkstatus en sessiebevestiging");
 assert.ok(!js.includes("function classicForumNav("), "Feed en forum mogen niet achter zichtbare wisseltabs staan");
+for (const legacyCommunityFunction of ["function communityPost(post)", "function forumOverviewSection()", "function forumTopicRow(post)", "function roomTopicSections(posts)", "function renderCommunityRoom(roomId)", "function renderCommunity() {"]) {
+  assert.ok(!js.includes(legacyCommunityFunction), `Legacy communitycode moet verwijderd zijn: ${legacyCommunityFunction}`);
+}
+assert.ok(!js.includes('action === "filter-room"'), "Verweesde legacy filter-room-actie moet verwijderd zijn");
+includesAll(js, [
+  'id="community-post-missing"',
+  'id="community-post-role"',
+  'id="community-post-first-step"',
+  "Welke bijdrage ontbreekt?",
+  "Wat is de eerste kleine stap?",
+  'state.communityView = "actief"',
+], "Gestructureerde collaboration-first composer");
+includesAll(js, ["Mijn Hotspot", "function collaborationTimeline()", "Voorbeeld van pilotrapportage", "Werkvragen met open rol", "Credits compleet"], "Persoonlijke samenwerkingsroute en veilige fictieve pilotmeting");
+includesAll(css, [".advanced-filters", ".composer-step", ".pilot-report-panel", ".home-open-work-list", ".challenge-support-grid"], "Collaboration-first filters, composer, dashboard en pitchlayout");
 assert.ok(!section(js, "function renderClassicCommunityRoom(", "function renderHome(").includes("forum-room-hero"), "Een forumruimte mag geen grote marketinghero gebruiken");
 assert.ok(!section(js, "function renderClassicCommunityRoom(", "function renderHome(").includes("forum-room-index"), "Een forumruimte mag geen dubbele ruimtesidebar gebruiken");
 
@@ -496,15 +546,13 @@ for (const directContact of [
 ]) {
   assert.equal(contactGuard(directContact), true, `Direct contactgegeven moet worden geblokkeerd: ${directContact}`);
 }
-assert.ok(js.includes("containsDirectContactDetails(body)"), "Openbare communitybijdragen moeten de contactguard uitvoeren");
-assert.ok(js.includes("containsDirectContactDetails(title)"), "Openbare onderwerptitels moeten de contactguard uitvoeren");
-assert.ok(js.includes("containsDirectContactDetails(prompt)"), "Openbare onderwerpvragen moeten de contactguard uitvoeren");
+includesAll(js, ["const publicFields = [", "[title,", "[body,", "[missing,", "[role,", "[firstStep,", "containsDirectContactDetails(value)"], "Alle openbare open-werkvelden gebruiken de contactguard");
 assert.ok(js.includes("containsDirectContactDetails(reply)"), "Openbare communityreacties moeten de contactguard uitvoeren");
 assert.ok(!/\bprijs(?:en)?\b|\btarief|\bofferte|\bboeking(?:en)?\b/i.test(communityData), "Communitydata mag geen commerciële marktplaatstaal bevatten");
 
 let closedCalls = {};
-closedCalls = privacySandbox.globalThis.withClosedCall(closedCalls, "cowriter-pop", "Samenwerking gestart");
-assert.equal(privacySandbox.globalThis.closedCallOutcome(closedCalls, "cowriter-pop"), "Samenwerking gestart", "Gesloten oproep moet eigen uitkomst bewaren");
+closedCalls = privacySandbox.globalThis.withClosedCall(closedCalls, "cowriter-pop", "Match bevestigd");
+assert.equal(privacySandbox.globalThis.closedCallOutcome(closedCalls, "cowriter-pop"), "Match bevestigd", "Gesloten open werk moet eigen uitkomst bewaren");
 assert.equal(privacySandbox.globalThis.closedCallOutcome(closedCalls, "film-score"), "", "Sluiten van één oproep mag een andere oproep niet sluiten");
 includesAll(js, ["closedCalls: {}", "form.dataset.callId", "withClosedCall(state.closedCalls"], "Oproepstatus per call-id");
 
@@ -538,10 +586,10 @@ assert.ok(js.includes("dialog.showModal"), "Formulieren moeten in een semantisch
 
 console.log("Hotspot demo-validatie geslaagd:");
 console.log("- JavaScript-syntaxis geldig");
-console.log("- vijf challengeformats met eigen voorbeeldwerk en expliciete grenzen aanwezig");
+console.log("- tien challengeformats met eigen voorbeeldwerk, deelnamevorm, fictieve prijzen en expliciete grenzen aanwezig");
 console.log("- challengeoverzicht, detailpagina's en projectroute zijn aangesloten");
 console.log("- bijdragevoorstel, wederzijdse acceptatie, sessie en demo blijven afzonderlijke simulatiestappen");
-console.log("- Rights Checkpoint meet twee individuele creditsbevestigingen apart van de creatieve demo-uitkomst");
+console.log("- Credits & rechten meet twee individuele bevestigingen apart van de creatieve demo-uitkomst");
 console.log("- challenge-, proposal-, project- en checkpoint-selectors aanwezig");
 console.log("- 7 hoofdrubrieken, 12 voorbeeldmakers en 11 demo-oproepen aanwezig");
 console.log("- Bands & formaties bevat vaste band, tijdelijk invallen en projectformatie met eigen filter");
@@ -550,12 +598,13 @@ console.log("- primaire tekst-, accent- en statuskleuren halen minimaal 4.5:1 co
 console.log("- decoratieve kleurvlekken en concurrerende donkere filter- en hovervlakken zijn teruggebracht");
 console.log("- profiel- en oproeptags zijn neutraal; Open gebruikt alleen een kleine groene statusindicator");
 console.log("- kernbediening heeft ook in mobiel landschap minimaal 44px hoge touchdoelen");
-console.log("- Maker en Oproep in de Hotspot plus prominente genreroute aanwezig");
-console.log("- actieve communityroute met 5 bijdragevormen, 5 ruimtes en redactionele uitlichtingen aanwezig");
-console.log("- Nu actief, zoeken, forumruimtes en uitgelicht staan onder één Community-pagina");
+console.log("- open werk en genreroutes zijn prominent vanaf home, maker en oproep bereikbaar");
+console.log("- centraal open-werkmodel verbindt challenge, werkfeed, oproep, maker en dashboard");
+console.log("- vijf procesgerichte ruimtes vervangen overlappende vakgebied-forums");
+console.log("- Nu actief, zoeken, samenwerkingsfasen en uitgelicht staan onder één Open werk-pagina");
 console.log("- Recent, Onbeantwoord, Volgend en Archief zijn transparante weergaven");
 console.log("- communityzoeken omvat actuele en oudere onderwerpen");
-console.log("- chronologische threads, volgen, reageren en ruimtebewuste universele composer aangesloten");
+console.log("- chronologische threads, volgen, reageren en collaboration-first composer aangesloten");
 console.log("- profielen, oproepen, forumberichten en privéberichtstarters gebruiken menselijke makerstaal");
 console.log("- nuttig-markering, demo-bijdragen en vervolg naar maker of samenwerking aangesloten");
 console.log("- hero en vier relevante makerrollen gebruiken de definitieve fictieve beelden");
@@ -566,11 +615,11 @@ console.log("- sluitstatus en uitkomst zijn per oproep geïsoleerd");
 console.log("- directe DM heeft antwoorden, negeren, dempen, melden en blokkeren als duidelijke uitkomsten");
 console.log("- veiligheidsroute, leeftijdskeuze, registratie en e-mailverificatie zijn uit de demo verwijderd");
 console.log("- één compacte berichtcomposer opent direct vanuit profiel, onderwerp en oproep");
-console.log("- forumoverzicht toont ruimtes, open vragen en laatste activiteit in een conventionele tabel");
-console.log("- compacte feed toont vier actuele gesprekken en linkt door naar alle activiteit");
-console.log("- Community toont werkstatussen en een zichtbare route van gesprek naar challenge en gezamenlijk resultaat");
+console.log("- procesoverzicht toont open bijdragen, actieve teams, resultaten en laatste activiteit");
+console.log("- compacte feed toont drie actuele gesprekken en linkt door naar alle activiteit");
+console.log("- Open werk toont de route van werkvraag naar voorstel, match, sessie, demo en credits");
 console.log("- genres verbinden community, challenges, projectruimte, makerprofielen en persoonlijke ontdekking");
-console.log("- roompagina's gebruiken één onderwerpenlijst zonder grote hero of dubbele sidebar");
+console.log("- fasepagina's gebruiken één scanbare werklijst zonder grote hero of dubbele sidebar");
 console.log("- header, conceptmelding en footer gebruiken compacte pagina-chrome");
 console.log("- lokale Commissioner/Literata-webfonts en warme kleiaccenten vervangen systeemfonts en productblauw");
 console.log("- Hotspot toont nooit automatisch e-mail of andere contactinformatie");

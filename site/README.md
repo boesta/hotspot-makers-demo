@@ -1,6 +1,6 @@
 # Hotspot - challenge-first conceptdemo
 
-Deze map bevat een statische, responsieve conceptdemo van Hotspot als onafhankelijk, challenge-gedreven samenwerkingsplatform. De demo is bedoeld om de productlogica bespreekbaar te maken: van onafgemaakt werk en inhoudelijke feedback naar een concreet bijdragevoorstel, wederzijdse match, kleine projectruimte, Rights Checkpoint en gezamenlijk resultaat.
+Deze map bevat een statische, responsieve conceptdemo van Hotspot als onafhankelijk, challenge-gedreven makersplatform. De challengebibliotheek toont solo-, duo- en teamformats. `Finish Together` demonstreert daarnaast de volledige samenwerkingslogica: van onafgemaakt werk en inhoudelijke feedback naar een concreet bijdragevoorstel, wederzijdse match, kleine projectruimte, Rights Checkpoint en gezamenlijk resultaat.
 
 Er is geen installatie, database of echt account nodig. Alle makers, werken, challenges, voorstellen, matches, projectversies, credits, prijzen en partners zijn fictieve voorbeelddata. Interacties bestaan alleen tijdelijk in het browsergeheugen.
 
@@ -8,13 +8,13 @@ Er is geen installatie, database of echt account nodig. Alle makers, werken, cha
 
 De demo onderzoekt één productvraag:
 
-> Kan een creatieve challenge makers vanuit actueel werk naar een wederzijdse samenwerking en een bevestigd gezamenlijk resultaat brengen?
+> Kan een creatieve challenge makers solo of samen naar een bevestigd resultaat brengen, en helpt de samenwerkingsroute wanneer een bijdrage ontbreekt?
 
 De challenge is de voordeur. Profielen, communitygesprekken en berichten ondersteunen de route, maar vormen niet langer de hoofdpropositie.
 
-De volledige voorbeeldroute is:
+De volledige voorbeeldroute van **Finish Together** is:
 
-1. Een maker opent een challenge met opdracht, termijn, beoogd resultaat en mogelijke teamprijs.
+1. Een maker opent een challenge met opdracht, termijn, deelnamevorm, beoogd resultaat en duidelijk fictieve prijs.
 2. De maker bekijkt werk in uitvoering met een concrete open rol.
 3. Een tweede maker formuleert een inhoudelijk bijdragevoorstel met idee, rol en eerstvolgende stap.
 4. Het voorstel opent een fictieve projectruimte, maar telt nog niet als match.
@@ -24,17 +24,22 @@ De volledige voorbeeldroute is:
 
 Er wordt niets verzonden, geüpload, opgeslagen, juridisch vastgelegd of werkelijk gematcht.
 
-## Vijf voorbeeldformats
+## Tien voorbeeldformats
 
 De challengebibliotheek maakt onderscheid tussen pilotkern, pilotopties en latere kansen:
 
-1. **Finish Together** - de volledige kernreis: onafgemaakt idee, nieuwe maker, gezamenlijke demo en bevestigde credits. Een studiodag met engineer staat uitsluitend als fictieve mogelijke teamprijs vermeld.
-2. **Genre Switch** - twee makers uit verschillende genres maken een hybride demo waarin beide bijdragen herkenbaar blijven.
-3. **Hook in 60 Seconds** - een korte gezamenlijke hookchallenge zonder echte reclamebrief of commercieel gebruik.
-4. **Score the Scene** - een toekomstvoorbeeld voor `Screen`, nadrukkelijk een fictieve oefenbrief zonder opdrachtgever of exploitatie.
-5. **Stage Ready** - een toekomstvoorbeeld voor `Stage`, zonder echte showcase, festivalpartner of pay-to-play.
+1. **Finish Together** - de volledige samenwerkingsreis met een studiodag als fictieve prijs.
+2. **Finish My Demo** - rond een bestaande schets solo of samen af, met een fictieve mix- en mastersessie als prijs.
+3. **Pass the Track** - een muzikale estafette voor een duo of trio, met een fictieve gezamenlijke studiosessie als prijs.
+4. **Blind Collab** - kies eerst het werk en de open rol; naam, profiel en bereik volgen pas na het bijdragevoorstel. De fictieve prijs is een luistersessie met twee coaches.
+5. **One Source, Many Songs** - werk solo of samen vanuit hetzelfde fictieve bronpakket. De fictieve prijs is een compilatiepremière met makersgesprek.
+6. **Genre Switch** - combineer solo of als duo twee genres, met een fictieve coachingssessie als prijs.
+7. **Hook in 60 Seconds** - schrijf solo, als duo of als trio een korte hook. De fictieve prijs is feedback van een songwritingcoach.
+8. **Score the Scene** - maak solo of als duo muziek voor een fictieve documentaire- of filmscène. De fictieve prijs is plaatsing in die scènesimulatie plus feedback van een mediacomponist.
+9. **One Month, One Song** - schrijf en produceer binnen dertig dagen een nummer voor het fictieve label Northlight Records. De prijs is een expliciet fictieve digitale labelrelease.
+10. **First Spin** - maak een radio-edit voor het fictieve Hotspot Radio. De fictieve programmapartner levert het thema, selecteert en draait de gekozen track; de prijs is expliciet airplay plus een studio-interview.
 
-De eerste drie formats laten manieren zien om de kernlus te testen. `Screen` en `Stage` zijn latere, afzonderlijk te valideren modules en geen onderdelen of beloften van versie 1.
+`Finish Together`, `Pass the Track` en `Blind Collab` vragen om een tweede maker omdat samenwerking onderdeel van het format is. De andere formats kunnen solo, als duo of met een klein team. `Score the Scene` blijft een latere Screen-route. `One Month, One Song` en `First Spin` tonen fictieve label- en radiosamenwerkingen zonder een echte partnerclaim te doen.
 
 ## Eerlijke conceptgrenzen
 
@@ -43,7 +48,7 @@ De demo bewijst niet dat:
 - makers deze behoefte daadwerkelijk hebben;
 - een bijdragevoorstel tot een echte match of sessie leidt;
 - de credits of rechten juridisch zijn overeengekomen;
-- een studiodag, mediabrief of podiumplek beschikbaar is;
+- een studiodag, mediabrief, labelpartner, labelrelease, radiopartner, uitzending of airplay beschikbaar is;
 - BumaStemra, Buma Cultuur, De Basis, een studio, festival of mediapartij Hotspot ondersteunt;
 - de voorbeeldresultaten, pilotcijfers of makers bestaan.
 
@@ -68,8 +73,8 @@ De demo werkt technisch ook door `index.html` rechtstreeks te openen, maar een l
 ## Aanbevolen pitchroute van vijf minuten
 
 1. Open `#/challenges` en leg uit waarom Hotspot begint met maken in plaats van netwerken om te netwerken.
-2. Toon de vijf formats en benoem expliciet dat alleen **Finish Together** de volledige kernreis demonstreert.
-3. Open `#/challenges/finish-together`; toon opdracht, creatieve regel, voorwaardelijke teamprijs en de zeven stappen van bijdrage naar credits.
+2. Toon de tien formats en benoem expliciet dat alleen **Finish Together** de volledige kernreis demonstreert.
+3. Open `#/challenges/finish-together`; toon opdracht, deelnamevorm, creatieve regel, fictieve prijs en de zeven stappen van bijdrage naar credits.
 4. Kies bij **Het refrein mist iemand die terugzingt** voor **Stel jouw bijdrage voor** en vul een concrete fictieve toevoeging in.
 5. Toon dat het voorstel nog geen match is; simuleer eerst wederzijdse acceptatie en daarna pas de sessie met bevestigde demo.
 6. Open het Rights Checkpoint en simuleer de bevestiging door beide makers. Benoem demo en credits als twee aparte meetuitkomsten.
@@ -107,9 +112,9 @@ node demo/validate.mjs
 
 De structurele validator controleert JavaScript-syntaxis en statische productgrenzen. De challenge-first controle hoort minimaal te bevestigen:
 
-- de route `#/challenges` en detailroutes voor vijf voorbeeldformats;
-- de namen **Finish Together**, **Genre Switch**, **Hook in 60 Seconds**, **Score the Scene** en **Stage Ready**;
-- het onderscheid tussen pilotkern, pilotopties, `Later: Screen` en `Later: Stage`;
+- de route `#/challenges` en detailroutes voor tien voorbeeldformats;
+- de namen **Finish Together**, **Finish My Demo**, **Pass the Track**, **Blind Collab**, **One Source, Many Songs**, **Genre Switch**, **Hook in 60 Seconds**, **Score the Scene**, **One Month, One Song** en **First Spin**;
+- het onderscheid tussen pilotkern, pilotopties en `Later: Screen`;
 - de kernstappen werk, feedback, open rol, bijdragevoorstel, wederzijdse match, projectruimte, Rights Checkpoint en resultaat;
 - een fictieve voorstelinteractie, afzonderlijke acceptatie, sessie en route naar `#/challenges/finish-together/project`;
 - lokale versiestatus zonder opslag of netwerkverzoek;

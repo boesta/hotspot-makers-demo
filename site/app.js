@@ -20,10 +20,12 @@ const challenges = [
     index: "01",
     title: "Finish Together",
     format: "Samenwerkingschallenge",
-    status: "Open in de demo",
+    status: "Fictief open in de demo",
     scope: "Pilotkern",
     duration: "21 dagen",
     prize: "Studiodag met engineer",
+    participation: "Samen: maker met onafgemaakt werk + maker met de ontbrekende creatieve rol",
+    requiresCollaboration: true,
     prompt: "Deel een onafgemaakt idee, vind een maker die iets concreets toevoegt en lever samen een eerste demo op.",
     audience: "Songwriters, componisten en producers",
     outcome: "Gezamenlijke demo met bevestigde rollen en credits",
@@ -32,31 +34,103 @@ const challenges = [
     color: "clay",
   },
   {
-    id: "genre-switch",
+    id: "finish-my-demo",
     index: "02",
-    title: "Genre Switch",
-    format: "Creatieve beperking",
-    status: "Voorbeeldformat",
+    title: "Finish My Demo",
+    format: "Afmaakchallenge",
+    status: "Fictief voorbeeldformat",
     scope: "Pilotoptie",
     duration: "14 dagen",
-    prize: "Coachingssessie voor het team",
-    prompt: "Koppel twee makers uit verschillende genres en maak één track waarin beide muzikale handschriften hoorbaar blijven.",
+    prize: "Fictieve mix- en mastersessie",
+    participation: "Solo, duo of klein team",
+    prompt: "Pak één demo die al te lang blijft liggen en maak binnen twee weken een deelbare eindversie.",
+    audience: "Makers met een sterke schets die nog niet af voelt",
+    outcome: "Afgeronde demo, korte changelog en complete credits",
+    constraint: "Nieuw werk toevoegen mag, maar de kern van de bestaande demo blijft herkenbaar.",
+    genres: ["Genrevrij", "Pop", "Electronic"],
+    color: "amber",
+  },
+  {
+    id: "pass-the-track",
+    index: "03",
+    title: "Pass the Track",
+    format: "Muzikale estafette",
+    status: "Fictief voorbeeldformat",
+    scope: "Pilotoptie",
+    duration: "12 dagen",
+    prize: "Fictieve gezamenlijke studiosessie",
+    participation: "Duo of trio: iedere maker bouwt voort op de vorige versie",
+    requiresCollaboration: true,
+    prompt: "Start met één minuut muziek, geef het bestand door en laat iedere volgende maker één duidelijke laag toevoegen.",
+    audience: "Producers, instrumentalisten, songwriters en sounddesigners",
+    outcome: "Drie versies, één eindmix en zichtbare bijdragecredits",
+    constraint: "Iedere maker voegt toe zonder het eerdere werk volledig te vervangen.",
+    genres: ["Genrevrij", "Electronic", "Hip-hop"],
+    color: "coral",
+  },
+  {
+    id: "blind-collab",
+    index: "04",
+    title: "Blind Collab",
+    format: "Samenwerkingsbeperking",
+    status: "Fictief voorbeeldformat",
+    scope: "Pilotoptie",
+    duration: "10 dagen",
+    prize: "Fictieve luistersessie met twee coaches",
+    participation: "Duo: de tweede maker kiest eerst het werk en de rol, daarna pas het profiel",
+    requiresCollaboration: true,
+    prompt: "Reageer op een open muziekschets zonder eerst naam, profiel of bereik van de maker te zien en bouw daarna samen verder.",
+    audience: "Makers die het werk vóór netwerk, naam of bereik willen zetten",
+    outcome: "Inhoudelijk bijdragevoorstel, profielonthulling en één gezamenlijke versie",
+    constraint: "Naam, profiel en volgeraantallen blijven verborgen tot het bijdragevoorstel is gedaan.",
+    genres: ["Experimental", "Pop", "Electronic"],
+    color: "blue",
+  },
+  {
+    id: "one-source-many-songs",
+    index: "05",
+    title: "One Source, Many Songs",
+    format: "Bronmateriaalchallenge",
+    status: "Fictief voorbeeldformat",
+    scope: "Pilotoptie",
+    duration: "9 dagen",
+    prize: "Fictieve compilatiepremière met makersgesprek",
+    participation: "Solo, duo of klein team",
+    prompt: "Maak een nieuw stuk met hetzelfde fictieve bronpakket van veldopnames, akkoorden en één stemfragment.",
+    audience: "Producers, componisten en songwriters",
+    outcome: "Een eigen track plus bronverantwoording en credits",
+    constraint: "Gebruik uitsluitend het oefenpakket; er is geen extern sample- of exploitatierecht.",
+    genres: ["Ambient", "Hip-hop", "Experimental"],
+    color: "green",
+  },
+  {
+    id: "genre-switch",
+    index: "06",
+    title: "Genre Switch",
+    format: "Creatieve beperking",
+    status: "Fictief voorbeeldformat",
+    scope: "Pilotoptie",
+    duration: "14 dagen",
+    prize: "Coachingssessie voor maker of duo",
+    participation: "Solo of duo: combineer twee genres in één track",
+    prompt: "Combineer twee genres in één track waarin beide muzikale handschriften hoorbaar blijven, alleen of samen met een andere maker.",
     audience: "Makers die buiten hun vaste genre willen werken",
     outcome: "Eén hybride demo plus een korte maakreflectie",
-    constraint: "Geen van beide makers mag alleen de rol van uitvoerder krijgen.",
+    constraint: "Werk je samen, dan krijgt geen van beide makers alleen de rol van uitvoerder.",
     genres: ["Cross-genre", "Indie", "Electronic"],
     color: "amber",
   },
   {
     id: "hook-in-60",
-    index: "03",
+    index: "07",
     title: "Hook in 60 Seconds",
     format: "Korte schrijfchallenge",
-    status: "Voorbeeldformat",
+    status: "Fictief voorbeeldformat",
     scope: "Pilotoptie",
     duration: "7 dagen",
-    prize: "Feedback van een songwritingcoach",
-    prompt: "Schrijf met een nieuwe maker een hook die binnen zestig seconden een herkenbaar muzikaal idee neerzet.",
+    prize: "Feedbacksessie met een songwritingcoach",
+    participation: "Solo, duo of trio: songwriter, vocalist en/of producer",
+    prompt: "Schrijf alleen of samen een hook die binnen zestig seconden een herkenbaar muzikaal idee neerzet.",
     audience: "Songwriters, vocalisten en producers",
     outcome: "Hookdemo, tekstfragment en volledige teamcredits",
     constraint: "Geen echte reclamebrief en geen commercieel gebruik.",
@@ -65,34 +139,57 @@ const challenges = [
   },
   {
     id: "score-the-scene",
-    index: "04",
+    index: "08",
     title: "Score the Scene",
     format: "Fictieve mediabrief",
-    status: "Toekomstvoorbeeld",
+    status: "Fictief toekomstvoorbeeld",
     scope: "Later: Screen",
     duration: "10 dagen",
-    prize: "Bespreking met een mediacomponist",
-    prompt: "Maak met een componist en sounddesigner zestig seconden muziek voor een fictieve gamescène.",
+    prize: "Fictieve plaatsing in de scène + feedback van een mediacomponist",
+    participation: "Solo of duo: componist of producer, eventueel met sounddesigner",
+    prompt: "Maak alleen of samen zestig seconden muziek voor een fictieve documentaire- of filmscène.",
     audience: "Componisten, producers en sounddesigners",
     outcome: "Muziekcue met cue sheet en heldere gebruiksgrens",
     constraint: "Oefenbrief: er is geen opdrachtgever en niemand exploiteert het werk.",
-    genres: ["Film", "Games", "Cinematic"],
+    genres: ["Documentaire", "Film", "Cinematic"],
     color: "blue",
   },
   {
-    id: "stage-ready",
-    index: "05",
-    title: "Stage Ready",
-    format: "Live doorontwikkeling",
-    status: "Toekomstvoorbeeld",
-    scope: "Later: Stage",
+    id: "one-month-one-song",
+    index: "09",
+    title: "One Month, One Song",
+    format: "Releasechallenge",
+    status: "Fictieve partnersamenwerking",
+    scope: "Pilotoptie",
+    duration: "30 dagen",
+    prize: "Labelrelease via Northlight Records",
+    participation: "Solo, duo of klein team",
+    partner: "Northlight Records · fictief label",
+    partnership: "Het fictieve label levert een maandbrief, tussentijdse feedback en brengt de geselecteerde track uit als digitale single.",
+    prompt: "Schrijf, produceer en rond binnen één maand één origineel nummer af voor een fictieve labelselectie.",
+    audience: "Artiesten, songwriters en producers",
+    outcome: "Complete master, artworkbrief, credits en korte releasetekst",
+    constraint: "Northlight Records, de selectie en de labelrelease bestaan uitsluitend binnen de conceptdemo.",
+    genres: ["Genrevrij", "Pop", "Alternative"],
+    color: "clay",
+  },
+  {
+    id: "first-spin",
+    index: "10",
+    title: "First Spin",
+    format: "Radiochallenge",
+    status: "Fictieve partnersamenwerking",
+    scope: "Pilotoptie",
     duration: "21 dagen",
-    prize: "Begeleide repetitie en fictieve showcase",
-    prompt: "Vorm een klein team en vertaal een demo naar een liveversie waarin ieders bijdrage zichtbaar en hoorbaar is.",
-    audience: "Live-acts, instrumentalisten en producers",
-    outcome: "Livesessieplan, repetitie-opname en complete credits",
-    constraint: "Geen pay-to-play; een echte show vereist gage en aparte toestemming.",
-    genres: ["Live", "Rock", "Electronic"],
+    prize: "Airplay + studio-interview bij Hotspot Radio",
+    participation: "Solo, duo of klein team",
+    partner: "Hotspot Radio · fictief radiostation",
+    partnership: "De fictieve muziekredactie kiest het maandthema, denkt mee over de selectie en draait de geselecteerde track in een speciale uitzending.",
+    prompt: "Maak een radio-edit rond het weekthema van Hotspot Radio en vertel in één minuut hoe het nummer ontstond.",
+    audience: "Songwriters, artiesten en producers",
+    outcome: "Complete track, radio-edit, credits en korte makersintro",
+    constraint: "Hotspot Radio, de samenwerking, uitzending en airplay bestaan uitsluitend binnen de conceptdemo.",
+    genres: ["Genrevrij", "Pop", "Alternative"],
     color: "green",
   },
 ];
@@ -134,6 +231,50 @@ const challengeEntries = [
     genres: ["Neoklassiek", "Electronic"],
   },
   {
+    id: "demo-die-eindelijk-af-is",
+    challengeId: "finish-my-demo",
+    makerId: "lotte",
+    title: "Deze mix mist nog één duidelijke eindbeslissing",
+    excerpt: "De track is muzikaal af, maar ik blijf wisselen tussen twee drops. Ik wil deze week kiezen en daarna echt afronden.",
+    need: "Optioneel: producer voor één gerichte luisterronde",
+    offer: "Ik deel beide versies en verwerk alleen feedback die de hoofdkeuze scherper maakt.",
+    progress: "Demomix · 3:18",
+    genres: ["Electronic", "House"],
+  },
+  {
+    id: "estafette-van-piano-naar-beat",
+    challengeId: "pass-the-track",
+    makerId: "milan",
+    title: "Wie geeft dit pianomotief de volgende laag?",
+    excerpt: "Ik start met zestig seconden piano. De volgende maker voegt ritme toe; een derde maker mag de ruimte en textuur bouwen.",
+    need: "Producer en optioneel sounddesigner",
+    offer: "Ik lever een droge pianoversie, tempo en heldere overdrachtsnotities.",
+    progress: "Ronde 1 · 1:00",
+    genres: ["Piano", "Electronic"],
+  },
+  {
+    id: "zelfde-brief-andere-oren",
+    challengeId: "blind-collab",
+    makerId: "raya",
+    title: "Kies deze hook op geluid, niet op profiel",
+    excerpt: "Je hoort alleen de schets en leest welke bijdrage ontbreekt. Mijn naam en profiel worden pas zichtbaar nadat je een concreet voorstel hebt gedaan.",
+    need: "Songwriter of producer voor een antwoord op de tweede helft",
+    offer: "Ik beschrijf eerst mijn muzikale toevoeging; daarna bekijken we of onze werkwijzen passen.",
+    progress: "Blinde werkschets · 0:34",
+    genres: ["R&B", "Pop"],
+  },
+  {
+    id: "een-bron-drie-richtingen",
+    challengeId: "one-source-many-songs",
+    makerId: "sophia",
+    title: "Van hetzelfde stationsgeluid naar een eigen track",
+    excerpt: "Ik gebruik alleen de fictieve veldopname, het akkoordvel en één stemklank uit het bronpakket en bouw daarmee een compacte soundwereld.",
+    need: "Optioneel: componist voor harmonische tegenkleur",
+    offer: "Ik maak eerst een soloversie en zet daarna één concrete open rol klaar.",
+    progress: "Bronpakket gekozen",
+    genres: ["Ambient", "Experimental"],
+  },
+  {
     id: "folk-meets-club",
     challengeId: "genre-switch",
     makerId: "sem",
@@ -156,26 +297,37 @@ const challengeEntries = [
     genres: ["R&B", "Pop"],
   },
   {
-    id: "fictieve-gamecue",
+    id: "fictieve-documentairecue",
     challengeId: "score-the-scene",
-    makerId: "sophia",
-    title: "Een lege tunnel die langzaam wakker wordt",
-    excerpt: "Fictieve scène: een speler loopt een verlaten tunnel in en merkt pas laat dat de ruimte reageert op iedere stap.",
-    need: "Componist voor harmonische spanning",
-    offer: "Ik schrijf een klein pianomotief dat door jouw sounddesign uit elkaar mag vallen.",
+    makerId: "nina",
+    title: "De nachttrein vertrekt zonder dialoog",
+    excerpt: "Fictieve documentairescène: reizigers nemen afscheid terwijl alleen stationsgeluid en kleine blikken het verhaal dragen.",
+    need: "Optioneel: sounddesigner voor een subtiele overgang",
+    offer: "Ik schrijf een pianocue die ruimte laat voor de stemmen en omgevingsklank.",
     progress: "Oefenbrief · 0:60",
-    genres: ["Games", "Cinematic"],
+    genres: ["Documentaire", "Cinematic"],
   },
   {
-    id: "liveversie-zonder-laptop",
-    challengeId: "stage-ready",
+    id: "nummer-in-een-maand",
+    challengeId: "one-month-one-song",
+    makerId: "daan",
+    title: "Van lege sessie naar master in dertig dagen",
+    excerpt: "Ik begin met één tekstregel en wil iedere week een duidelijke mijlpaal halen: schets, arrangement, mix en fictieve labelmaster.",
+    need: "Optioneel: producer of vocalist voor één afgebakende bijdrage",
+    offer: "Ik deel wekelijks één versie en leg alle bijdragen meteen vast in de credits.",
+    progress: "Week 1 · schrijfschets",
+    genres: ["Nederlandstalig", "Pop"],
+  },
+  {
+    id: "eerste-single-in-dertig-dagen",
+    challengeId: "first-spin",
     makerId: "kai",
-    title: "Kan deze track live zonder alles uit de laptop?",
-    excerpt: "De demo werkt, maar live druk ik vooral op play. Ik zoek één maker die een echte muzikale rol kan overnemen.",
-    need: "Percussionist of toetsenist",
-    offer: "Ik vertaal de belangrijkste samplelagen naar pads en één live-instrument.",
-    progress: "Demomix · 2:41",
-    genres: ["Dance", "Live"],
+    title: "Kan deze schets binnen één maand mijn eerste radiosingle worden?",
+    excerpt: "Het refrein en de productie staan, maar de coupletten missen nog focus. Ik wil een complete radio-edit maken voor de fictieve First Spin-uitzending.",
+    need: "Tekstschrijver of producer met frisse oren",
+    offer: "Ik kies deze week de definitieve structuur en deel daarna één nieuwe radio-edit.",
+    progress: "Schets · 1:54",
+    genres: ["Alternative", "Electronic"],
   },
 ];
 
@@ -1679,7 +1831,7 @@ function renderHome() {
     <section class="section home-support-case">
       <div class="shell support-case-grid">
         <div><span class="eyebrow">Waarom dit steunbaar kan zijn</span><h2>Nieuwe makerverbindingen worden zichtbaar als creatieve resultaten.</h2><p>Hotspot kan in een afgebakende pilot meten hoeveel complete werkvragen leiden tot voorstellen, wederzijdse matches, sessies, demo's en bevestigde credits.</p><a class="button" href="#/challenges">Bekijk het volledige pilotconcept</a></div>
-        <dl><div><dt>Pilotkern</dt><dd>Gratis challenge + begeleide samenwerking</dd></div><div><dt>Mogelijke teamprijs</dt><dd>Studiodag, alleen na financiering en partnerbevestiging</dd></div><div><dt>Latere doorstroom</dt><dd>Eerlijke briefs voor media en betaalde podiumkansen</dd></div><div><dt>Conceptgrens</dt><dd>Geen partner, prijs of inschrijving is bevestigd</dd></div></dl>
+        <dl><div><dt>Pilotkern</dt><dd>Gratis challenges voor solo makers en samenwerkingen</dd></div><div><dt>Fictieve prijs</dt><dd>Voor maker of team; bestaat niet in de conceptdemo</dd></div><div><dt>Latere doorstroom</dt><dd>Eerlijke briefs voor media en betaalde podiumkansen</dd></div><div><dt>Conceptgrens</dt><dd>Geen partner, prijs of inschrijving is bevestigd</dd></div></dl>
       </div>
     </section>`;
 }
@@ -1689,7 +1841,7 @@ function challengeCatalogItem(challenge) {
   return `
     <a class="challenge-catalog-item tone-${escapeHtml(challenge.color)}" href="#/challenges/${escapeHtml(challenge.id)}">
       <span class="challenge-catalog-index">${escapeHtml(challenge.index)}</span>
-      <span class="challenge-catalog-copy"><small>${escapeHtml(challenge.scope)} · ${escapeHtml(challenge.duration)}</small><strong>${escapeHtml(challenge.title)}</strong><span>${escapeHtml(challenge.prompt)}</span><span class="challenge-genre-line"><b>Genre-ingang</b>${challenge.genres.map((genre) => `<i>${escapeHtml(genre)}</i>`).join("")}</span></span>
+      <span class="challenge-catalog-copy"><small>${escapeHtml(challenge.scope)} · ${escapeHtml(challenge.duration)}</small><strong>${escapeHtml(challenge.title)}</strong><span>${escapeHtml(challenge.prompt)}</span><span class="challenge-catalog-detail"><b>Deelname</b>${escapeHtml(challenge.participation)}</span>${challenge.partner ? `<span class="challenge-catalog-detail challenge-catalog-partner"><b>Fictieve partner</b>${escapeHtml(challenge.partner)}</span>` : ""}<span class="challenge-catalog-detail challenge-catalog-prize"><b>Fictieve prijs</b>${escapeHtml(challenge.prize)}</span><span class="challenge-genre-line"><b>Genre-ingang</b>${challenge.genres.map((genre) => `<i>${escapeHtml(genre)}</i>`).join("")}</span></span>
       <span class="challenge-catalog-outcome"><small>Uitkomst</small>${escapeHtml(challenge.outcome)}</span>
       <span class="challenge-catalog-arrow" aria-hidden="true">↗</span>
     </a>`;
@@ -1717,7 +1869,7 @@ function renderChallenges() {
         <div>
           <span class="eyebrow">Een gezamenlijke deadline brengt werk in beweging</span>
           <h1>Niet netwerken om te netwerken. <span>Begin met maken.</span></h1>
-          <p class="lead">Vijf voorbeeldformats laten zien hoe actueel werk kan groeien naar een concrete bijdrage, wederzijdse match en gezamenlijk resultaat.</p>
+          <p class="lead">Tien voorbeeldformats laten zien hoe actueel werk solo of samen kan groeien naar een concreet, bevestigd resultaat.</p>
           <div class="hero-actions"><a class="button" href="#/challenges/finish-together">Start de voorbeeldreis</a><a class="button button-secondary" href="#challenge-library">Bekijk alle formats</a></div>
         </div>
         <aside class="challenge-brief" aria-label="Fictieve challengebrief">
@@ -1725,9 +1877,9 @@ function renderChallenges() {
           <span class="spotlight-index">#${escapeHtml(featuredChallenge.index)}</span>
           <h2>${escapeHtml(featuredChallenge.title)}</h2>
           <p>${escapeHtml(featuredChallenge.prompt)}</p>
-          <dl><div><dt>Termijn</dt><dd>${escapeHtml(featuredChallenge.duration)}</dd></div><div><dt>Resultaat</dt><dd>${escapeHtml(featuredChallenge.outcome)}</dd></div><div><dt>Mogelijke teamprijs</dt><dd>${escapeHtml(featuredChallenge.prize)}</dd></div></dl>
+          <dl><div><dt>Termijn</dt><dd>${escapeHtml(featuredChallenge.duration)}</dd></div><div><dt>Deelname</dt><dd>${escapeHtml(featuredChallenge.participation)}</dd></div><div><dt>Resultaat</dt><dd>${escapeHtml(featuredChallenge.outcome)}</dd></div><div><dt>Fictieve prijs</dt><dd>${escapeHtml(featuredChallenge.prize)}</dd></div></dl>
           <a class="button button-light" href="#/challenges/finish-together">Open challenge #01</a>
-          <p class="small">Fictief concept · prijs alleen na financiering en partnerbevestiging.</p>
+          <p class="small">Fictief concept · deze prijs bestaat niet en kan niet worden gewonnen.</p>
         </aside>
       </div>
     </section>
@@ -1741,7 +1893,7 @@ function renderChallenges() {
 
     <section class="section section-tint" id="challenge-library">
       <div class="shell">
-        <div class="section-heading"><div><span class="eyebrow">Formatbibliotheek</span><h2>Vijf aanleidingen om samen iets af te maken.</h2></div><p>De eerste drie kunnen de pilotkern testen. Screen en Stage blijven herkenbaar als latere routes.</p></div>
+        <div class="section-heading"><div><span class="eyebrow">Formatbibliotheek</span><h2>Vijf aanleidingen om werk in beweging te brengen.</h2></div><p>De maker kiest per format voor solo, duo of klein team. Screen en Stage blijven herkenbaar als latere routes.</p></div>
         <div class="challenge-catalog">${challenges.map(challengeCatalogItem).join("")}</div>
       </div>
     </section>
@@ -1763,20 +1915,27 @@ function renderChallengeDetail(challengeId) {
   if (!challenge) return renderNotFound();
   const entries = entriesForChallenge(challenge.id);
   const isCore = challenge.id === "finish-together";
+  const journeyHeading = challenge.requiresCollaboration ? "Samenwerking met een duidelijk einde" : "Solo of samen, met een duidelijk einde";
+  const journeyCopy = challenge.requiresCollaboration
+    ? "Deze challenge vraagt bewust om een tweede maker. Iedere stap maakt de volgende gezamenlijke beslissing kleiner."
+    : "De maker kiest zelfstandig werken of een open rol plaatsen. Alleen bij samenwerking zijn een voorstel en wederzijdse match nodig.";
+  const journeySteps = challenge.requiresCollaboration
+    ? '<li><b>01</b><span><strong>Bijdrage</strong>Deel actueel werk.</span></li><li><b>02</b><span><strong>Open rol</strong>Zeg wat ontbreekt.</span></li><li><b>03</b><span><strong>Voorstel</strong>Benoem jouw toevoeging.</span></li><li><b>04</b><span><strong>Match</strong>Kies wederzijds.</span></li><li><b>05</b><span><strong>Sessie</strong>Maak samen.</span></li><li><b>06</b><span><strong>Demo</strong>Bevestig het resultaat.</span></li><li><b>07</b><span><strong>Credits</strong>Leg rollen vast.</span></li>'
+    : '<li><b>01</b><span><strong>Challenge</strong>Kies het format.</span></li><li><b>02</b><span><strong>Maak</strong>Werk aan je idee.</span></li><li><b>03</b><span><strong>Kies</strong>Solo of samen.</span></li><li><b>04</b><span><strong>Versie</strong>Deel je voortgang.</span></li><li><b>05</b><span><strong>Feedback</strong>Verbeter gericht.</span></li><li><b>06</b><span><strong>Resultaat</strong>Bevestig de versie.</span></li><li><b>07</b><span><strong>Credits</strong>Leg bijdragen vast.</span></li>';
   setDocumentTitle(challenge.title);
   main.innerHTML = `
     <section class="challenge-detail-hero tone-${escapeHtml(challenge.color)}">
       <div class="shell challenge-detail-grid">
-        <div class="challenge-detail-title"><a class="back-link" href="#/challenges">← Alle challenges</a><span class="eyebrow">${escapeHtml(challenge.scope)} · ${escapeHtml(challenge.format)}</span><span class="challenge-number">#${escapeHtml(challenge.index)}</span><h1>${escapeHtml(challenge.title)}</h1><p class="lead">${escapeHtml(challenge.prompt)}</p><div class="hero-actions"><a class="button" href="#challenge-entries">Bekijk open werk</a>${isCore ? '<a class="button button-secondary" href="#/challenges/finish-together/project">Open voorbeeldproject</a>' : '<a class="button button-secondary" href="#/challenges/finish-together/project">Bekijk volledige kernreis</a>'}</div></div>
-        <aside class="challenge-detail-brief"><span class="badge">${escapeHtml(challenge.status)}</span><dl><div><dt>Voor wie</dt><dd>${escapeHtml(challenge.audience)}</dd></div><div><dt>Genre-ingang</dt><dd>${escapeHtml(challenge.genres.join(" · "))}</dd></div><div><dt>Termijn</dt><dd>${escapeHtml(challenge.duration)}</dd></div><div><dt>Resultaat</dt><dd>${escapeHtml(challenge.outcome)}</dd></div><div><dt>Mogelijke pilotprijs</dt><dd>${escapeHtml(challenge.prize)} — alleen na financiering en een bevestigde partner</dd></div></dl><p><strong>Creatieve regel</strong>${escapeHtml(challenge.constraint)}</p></aside>
+        <div class="challenge-detail-title"><a class="back-link" href="#/challenges">← Alle challenges</a><span class="eyebrow">${escapeHtml(challenge.scope)} · ${escapeHtml(challenge.format)}</span><span class="challenge-number">#${escapeHtml(challenge.index)}</span><h1>${escapeHtml(challenge.title)}</h1><p class="lead">${escapeHtml(challenge.prompt)}</p><div class="hero-actions"><a class="button" href="#challenge-entries">Bekijk voorbeeldwerk</a>${isCore ? '<a class="button button-secondary" href="#/challenges/finish-together/project">Open voorbeeldproject</a>' : '<a class="button button-secondary" href="#/challenges/finish-together/project">Bekijk volledige samenwerkingsreis</a>'}</div></div>
+        <aside class="challenge-detail-brief"><span class="badge">${escapeHtml(challenge.status)}</span><dl><div><dt>Voor wie</dt><dd>${escapeHtml(challenge.audience)}</dd></div><div><dt>Deelname</dt><dd>${escapeHtml(challenge.participation)}</dd></div>${challenge.partner ? `<div><dt>Fictieve partner</dt><dd>${escapeHtml(challenge.partner)}</dd></div><div><dt>Samenwerking</dt><dd>${escapeHtml(challenge.partnership)}</dd></div>` : ""}<div><dt>Genre-ingang</dt><dd>${escapeHtml(challenge.genres.join(" · "))}</dd></div><div><dt>Termijn</dt><dd>${escapeHtml(challenge.duration)}</dd></div><div><dt>Resultaat</dt><dd>${escapeHtml(challenge.outcome)}</dd></div><div><dt>Fictieve prijs</dt><dd>${escapeHtml(challenge.prize)} — niet beschikbaar; alleen een conceptvoorbeeld</dd></div></dl><p><strong>Creatieve regel</strong>${escapeHtml(challenge.constraint)}</p></aside>
       </div>
     </section>
 
-    <section class="section challenge-journey-section"><div class="shell"><div class="section-heading"><div><span class="eyebrow">Zo werkt deze challenge</span><h2>Een route met een einde</h2></div><p>Niet alleen posten en hopen: iedere stap maakt de volgende beslissing kleiner.</p></div><ol class="challenge-journey challenge-journey-seven"><li><b>01</b><span><strong>Bijdrage</strong>Deel actueel werk.</span></li><li><b>02</b><span><strong>Open rol</strong>Zeg wat ontbreekt.</span></li><li><b>03</b><span><strong>Voorstel</strong>Benoem jouw toevoeging.</span></li><li><b>04</b><span><strong>Match</strong>Kies wederzijds.</span></li><li><b>05</b><span><strong>Sessie</strong>Maak samen.</span></li><li><b>06</b><span><strong>Demo</strong>Bevestig het resultaat.</span></li><li><b>07</b><span><strong>Credits</strong>Leg rollen vast.</span></li></ol></div></section>
+    <section class="section challenge-journey-section"><div class="shell"><div class="section-heading"><div><span class="eyebrow">Zo werkt deze challenge</span><h2>${escapeHtml(journeyHeading)}</h2></div><p>${escapeHtml(journeyCopy)}</p></div><ol class="challenge-journey challenge-journey-seven">${journeySteps}</ol></div></section>
 
-    <section class="section" id="challenge-entries"><div class="shell"><div class="section-heading"><div><span class="eyebrow">Voorbeeldinzendingen</span><h2>Waar wil jij iets aan toevoegen?</h2></div><p>In de beoogde pilot begint iedere inzending met actueel werk en een afgebakende open rol. Hieronder staan uitsluitend fictieve voorbeelden.</p></div><div class="challenge-entry-grid">${entries.map(challengeEntryCard).join("")}</div>${entries.length === 1 ? `<p class="challenge-entry-note">Dit format heeft in de conceptdemo één voorbeeldinzending. De eerste pilot test aantallen en rolverdeling handmatig.</p>` : ""}</div></section>
+    <section class="section" id="challenge-entries"><div class="shell"><div class="section-heading"><div><span class="eyebrow">Voorbeeldinzendingen</span><h2>Solo afronden of iemand laten aansluiten?</h2></div><p>Een maker kan zelfstandig doorwerken of een concrete open rol toevoegen. De voorbeelden hieronder kiezen voor samenwerking; alle inhoud is fictief.</p></div><div class="challenge-entry-grid">${entries.map(challengeEntryCard).join("")}</div>${entries.length === 1 ? `<p class="challenge-entry-note">Dit format heeft in de conceptdemo één voorbeeldinzending. De eerste pilot test solo- en samenwerkingsroutes handmatig.</p>` : ""}</div></section>
 
-    <section class="section challenge-reward-section"><div class="shell challenge-reward-grid"><div><span class="eyebrow">Wat staat er op het spel?</span><h2>${escapeHtml(challenge.prize)}</h2><p>Een mogelijke prijs gaat naar het team en helpt het werk verder. Voor iedereen blijven feedback, een afgeronde samenwerking en een bevestigde Credits Card de belangrijkste opbrengst.</p></div><div class="reward-rules"><div><b>01</b><span><strong>Samenwerking telt</strong>De jury kijkt naar luisteren, bijdragen en keuzes.</span></div><div><b>02</b><span><strong>Geen populariteitswedstrijd</strong>Volgers bepalen niet wie wint.</span></div><div><b>03</b><span><strong>Geen rechtenruil</strong>De prijs geeft geen gebruiks- of eigendomsrecht.</span></div></div></div></section>
+    <section class="section challenge-reward-section"><div class="shell challenge-reward-grid"><div><span class="eyebrow">Fictieve prijs</span><h2>${escapeHtml(challenge.prize)}</h2><p>Deze prijs bestaat niet en kan niet worden gewonnen in de conceptdemo. Het voorbeeld laat zien hoe een toekomstige prijs de maker of het team verder kan helpen. Feedback, een afgerond werk en correcte credits blijven de belangrijkste opbrengst.</p></div><div class="reward-rules"><div><b>01</b><span><strong>Het maakproces telt</strong>De jury kijkt naar ontwikkeling, keuzes en samenwerking waar die relevant is.</span></div><div><b>02</b><span><strong>Geen populariteitswedstrijd</strong>Volgers bepalen niet wie wint.</span></div><div><b>03</b><span><strong>Geen rechtenruil</strong>De prijs geeft geen gebruiks- of eigendomsrecht.</span></div></div></div></section>
 
     <section class="section concept-boundary"><div class="shell"><p><strong>Conceptgrens</strong> Alle inzendingen, deelnemers, matches, prijzen en resultaten op deze pagina zijn fictief. ${escapeHtml(challenge.scope)} beschrijft de productvolgorde, geen toezegging van een partner.</p></div></section>`;
 }

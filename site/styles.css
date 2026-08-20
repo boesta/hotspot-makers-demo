@@ -4103,6 +4103,31 @@ fieldset {
   color: var(--ink-soft);
 }
 
+.challenge-catalog-detail {
+  display: grid;
+  grid-template-columns: minmax(7.5rem, auto) minmax(0, 1fr);
+  gap: var(--space-xs);
+  margin-top: var(--space-2xs);
+  font-size: 0.78rem;
+  line-height: 1.45;
+}
+
+.challenge-catalog-detail b {
+  color: var(--ink);
+  font-size: 0.65rem;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.challenge-catalog-prize {
+  color: var(--clay-dark);
+}
+
+.challenge-catalog-partner {
+  color: var(--green);
+}
+
 .challenge-catalog-outcome {
   display: grid;
   gap: var(--space-xs);
@@ -5331,6 +5356,11 @@ fieldset {
 
   .challenge-catalog-copy strong {
     font-size: clamp(1.35rem, 7vw, 1.9rem);
+  }
+
+  .challenge-catalog-detail {
+    grid-template-columns: 1fr;
+    gap: 0;
   }
 
   .challenge-story-grid,
