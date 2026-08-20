@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="nl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      name="description"
+      content="Hotspot conceptdemo: een challenge-gedreven samenwerkingsplatform voor Nederlandse muziekmakers."
+    />
+    <meta name="theme-color" content="#081b36" />
+    <title>Hotspot — conceptdemo</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Naar de hoofdinhoud</a>
+
+    <header class="site-header">
+      <div class="shell header-inner">
+        <a class="brand" href="#/" aria-label="Hotspot startpagina">
+          <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+          <span>HOTSPOT</span>
+          <small class="demo-badge">Conceptdemo</small>
+        </a>
+
+        <button
+          class="mobile-menu"
+          type="button"
+          data-action="toggle-menu"
+          aria-expanded="false"
+          aria-controls="primary-nav"
+        >
+          <span aria-hidden="true">☰</span>
+          <span>Menu</span>
+        </button>
+
+        <nav id="primary-nav" class="primary-nav" aria-label="Hoofdnavigatie">
+          <a href="#/challenges" data-nav="challenges">Challenges</a>
+          <a href="#/community" data-nav="community">Open werk</a>
+          <a href="#/makers" data-nav="makers">Makers</a>
+          <a href="#/dashboard" data-nav="dashboard">Mijn Hotspot</a>
+        </nav>
+
+        <div class="header-actions" id="header-actions"></div>
+      </div>
+    </header>
+
+    <main id="main-content" tabindex="-1"></main>
+
+    <footer class="site-footer">
+      <div class="shell footer-compact">
+        <a class="brand brand-footer" href="#/" aria-label="Hotspot startpagina">
+          <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+          <span>HOTSPOT</span>
+        </a>
+        <p><strong>Conceptdemo.</strong> Alle inhoud is fictief; niets wordt na verversen bewaard.</p>
+        <nav aria-label="Voetnavigatie">
+          <a href="#/challenges">Bekijk challenges</a>
+          <a href="#/community">Bekijk open werk</a>
+          <a href="#/oproepen">Vind een bijdrage</a>
+          <a href="#/makers">Ontdek makers</a>
+          <a href="#/dashboard">Open Mijn Hotspot</a>
+        </nav>
+      </div>
+    </footer>
+
+    <dialog id="app-dialog" aria-labelledby="dialog-title">
+      <div id="dialog-content"></div>
+    </dialog>
+
+    <div id="toast-region" class="toast-region" aria-live="polite" aria-atomic="true"></div>
+
+    <script src="logic.js" defer></script>
+    <script src="app.js" defer></script>
+  </body>
+</html>
